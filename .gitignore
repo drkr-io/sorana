@@ -8,3 +8,5 @@
 # Go module and build caches used by CI.
 /.go/
 /.cache/
+# Go API exports belong in temporary storage.
+/.apidiff/

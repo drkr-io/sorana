@@ -39,4 +39,4 @@ go run github.com/bufbuild/buf/cmd/buf@v1.76.0 generate
 
 Include the regenerated files. Coordinate any necessary [Python stub update](https://github.com/drkr-io/sorana-client-python) against an accessible engine commit.
 
-For the [public Go packages](docs/adr/0006-narrow-go-library-surface.md), run `scripts/check.sh --apidiff`. Only refresh the baseline with `scripts/check.sh --update-apidiff` after reviewing the API change; include it in the same pull request.
+For the [public Go packages](docs/adr/0006-narrow-go-library-surface.md), run `scripts/check.sh --apidiff` from a full clone. If you cloned with `--depth`, run `git fetch --unshallow` first. After an API change lands, advance `API_BASE` in the script to the reviewed commit on `main`. Never commit compiler exports.
