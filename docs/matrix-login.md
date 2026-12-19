@@ -12,9 +12,14 @@ The Matrix adapter runs as its own device of the assistant's Matrix user ([ADR 0
     homeserver: https://matrix.example.org
     user_id: "@assistant:example.org"
     data_dir: /var/lib/sorana/matrix
+    allow_users: ["@caller:example.org"]
     # device_name: Sorana              # optional display name
     # password: {env: SORANA_MATRIX_PASSWORD}  # optional; prompted when unset
   ```
+
+Replace the example IDs with the assistant and caller identities. **An empty `allow_users` answers nobody.** Start with a two-person direct room. For other rooms, `allow_rooms` lists additional room IDs; it does not replace the user allowlist. The connected agent must accept the ring before `ring_timeout` (default 30 seconds).
+
+Use the same Unix account and persistent data directory for provisioning and serving. Protect both the credentials and the crypto store. See [operator setup](operators.md) for speech providers and agent permissions.
 
 ## Logging in
 
