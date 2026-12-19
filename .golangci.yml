@@ -1,0 +1,30 @@
+version: "2"
+
+run:
+  # Exclusion paths below are relative to this file, so the rules hold when
+  # golangci-lint runs from api/ too.
+  relative-path-mode: cfg
+
+linters:
+  enable:
+    - forbidigo
+  settings:
+    forbidigo:
+      # Match on the resolved package, so aliased imports are caught too.
+      analyze-types: true
+      forbid:
+        - pattern: ^time\.(Now|Since|Until|After|AfterFunc|Sleep|Tick|NewTicker|NewTimer)$
+          msg: >-
+            Session and engine code reads time only through the injected clock,
+            so tests stay deterministic (ADR 0003).
+  exclusions:
+    generated: strict
+    rules:
+      # The clock rule applies only to non-test code in session and engine
+      # packages.
+      - linters:
+          - forbidigo
+        path-except: ^internal/(session|core)/
+      - linters:
+          - forbidigo
+        path: _test\.go$

@@ -1,0 +1,39 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[mhm]
+   100ms reaction policy: 1 backchannel kinds
+   520ms turn t1 started
+   520ms -> seq=2 session=s1 turn.started turn=t1 participant=caller
+  1800ms turn t1 vad stop, end of turn 0.20: hesitation hold
+  2050ms turn t1 segment 0 transcribed (2 code points)
+  2100ms backchannel skipped: turn t1 started under 3000ms ago
+  2520ms turn t1 resumed, hesitation hold cancelled
+  4300ms turn t1 vad stop, end of turn 0.20: hesitation hold
+  4550ms turn t1 segment 1 transcribed (14 code points)
+  4600ms backchannel mhm playing, generation 1
+  4780ms backchannel mhm finished
+  5020ms turn t1 resumed, hesitation hold cancelled
+  6300ms turn t1 vad stop, end of turn 0.20: hesitation hold
+  6550ms turn t1 segment 2 transcribed (5 code points)
+  6600ms backchannel skipped: cooldown
+  7020ms turn t1 resumed, hesitation hold cancelled
+  7800ms turn t1 vad stop, end of turn 0.90: endpointed
+  8050ms turn t1 segment 3 transcribed (8 code points)
+  8050ms turn t1 committed
+  8050ms -> seq=3 session=s1 turn.transcript turn=t1 revision=1 committed=true participant=caller text="so i was thinking maybe tomorrow"
+  8450ms response echo-t1 started by agent for turn "t1"
+  8450ms -> seq=4 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  8450ms response echo-t1 synthesis opened, generation 2
+  8450ms response echo-t1 delta to 32 code points
+  8450ms response echo-t1 text done
+  8600ms -> seq=5 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  8600ms response echo-t1 published 960 samples
+  8680ms response echo-t1 published 4800 samples
+  8780ms response echo-t1 published 9600 samples
+  8880ms response echo-t1 published 14400 samples
+  8980ms response echo-t1 published 19200 samples
+  9080ms response echo-t1 published 24000 samples
+  9180ms response echo-t1 published 28800 samples
+  9220ms response echo-t1 published 30720 samples
+  9220ms response echo-t1 completed
+  9220ms -> seq=6 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+audio 4600ms..4800ms frames=10 sha256=df9977e7df10acf0edab0b11608f76a959c026d4f76bc5aba4f26859b0050d92
+audio 8600ms..9240ms frames=32 sha256=ebfe71031f8182fecc77aa7e8175aea1124bedf57b1f8c9b5057e36e19829198

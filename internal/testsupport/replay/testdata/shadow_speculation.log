@@ -1,0 +1,43 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   520ms turn t1 started
+   520ms -> seq=2 session=s1 turn.started turn=t1 participant=caller
+  1800ms turn t1 vad stop, end of turn 0.40: hesitation hold
+  2050ms turn t1 segment 0 transcribed (12 code points)
+  3500ms turn t1 hesitation timeout: endpointed
+  3500ms turn t1 committed
+  3500ms -> seq=3 session=s1 turn.transcript turn=t1 revision=1 committed=true participant=caller text="book a table"
+  3900ms response echo-t1 started by agent for turn "t1"
+  3900ms -> seq=4 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  3900ms response echo-t1 synthesis opened, generation 1
+  3900ms response echo-t1 delta to 12 code points
+  3900ms response echo-t1 text done
+  4050ms -> seq=5 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  4050ms response echo-t1 published 960 samples
+  4130ms response echo-t1 published 4800 samples
+  4230ms response echo-t1 published 9600 samples
+  4270ms response echo-t1 published 11520 samples
+  4270ms response echo-t1 completed
+  4270ms -> seq=6 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+  5020ms turn t2 started
+  5020ms -> seq=7 session=s1 turn.started turn=t2 participant=caller
+  6100ms turn t2 vad stop, end of turn 0.45: hesitation hold
+  6350ms turn t2 segment 1 transcribed (7 code points)
+  6620ms turn t2 resumed, hesitation hold cancelled
+  7600ms turn t2 vad stop, end of turn 0.90: endpointed
+  7850ms turn t2 segment 2 transcribed (6 code points)
+  7850ms turn t2 committed
+  7850ms -> seq=8 session=s1 turn.transcript turn=t2 revision=1 committed=true participant=caller text="for two people"
+  8250ms response echo-t2 started by agent for turn "t2"
+  8250ms -> seq=9 session=s1 response.state response=echo-t2 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  8250ms response echo-t2 synthesis opened, generation 2
+  8250ms response echo-t2 delta to 14 code points
+  8250ms response echo-t2 text done
+  8400ms -> seq=10 session=s1 response.state response=echo-t2 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  8400ms response echo-t2 published 960 samples
+  8480ms response echo-t2 published 4800 samples
+  8580ms response echo-t2 published 9600 samples
+  8660ms response echo-t2 published 13440 samples
+  8660ms response echo-t2 completed
+  8660ms -> seq=11 session=s1 response.state response=echo-t2 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+audio 4050ms..4290ms frames=12 sha256=bc8d81a300bc0060cf816030e29d0c8a05f37398d2b4c56672680e7116999026
+audio 8400ms..8680ms frames=14 sha256=fcba75777d108f94ecb886632737ea4d86952a9e5884399fb7d0e3732c18347e

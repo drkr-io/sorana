@@ -1,0 +1,38 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   520ms turn t1 started
+   520ms -> seq=2 session=s1 turn.started turn=t1 participant=caller
+  1800ms turn t1 vad stop, end of turn 0.90: endpointed
+  2050ms turn t1 segment 0 transcribed (5 code points)
+  2050ms turn t1 committed
+  2050ms -> seq=3 session=s1 turn.transcript turn=t1 revision=1 committed=true participant=caller text="hello"
+  2450ms response echo-t1 started by agent for turn "t1"
+  2450ms -> seq=4 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  2450ms response echo-t1 synthesis opened, generation 1
+  2450ms response echo-t1 delta to 5 code points
+  2450ms response echo-t1 text done
+  2600ms -> seq=5 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  2600ms response echo-t1 published 960 samples
+  2680ms response echo-t1 published 4800 samples
+  2680ms response echo-t1 completed
+  2680ms -> seq=6 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+  4020ms turn t2 started
+  4020ms -> seq=7 session=s1 turn.started turn=t2 participant=caller
+  5300ms turn t2 vad stop, end of turn 0.90: endpointed
+  5550ms turn t2 segment 1 transcription failed
+  5550ms -> seq=8 session=s1 provider.error kind=PROVIDER_KIND_ASR provider=fake class=PROVIDER_ERROR_CLASS_RATE_LIMITED ref=t2 status=429 code=insufficient_quota turn_dropped=true
+  5550ms turn t2 dropped
+  5550ms session suspended: asr exhausted
+  5550ms -> seq=9 session=s1 session.state state=SESSION_STATE_KIND_SUSPENDED reason=SESSION_STATE_REASON_ASR_EXHAUSTED
+  5550ms notice notice.sorry queued
+  5550ms notice notice.sorry playing, generation 2
+  5730ms notice notice.sorry finished
+  9000ms response r1 started by agent for turn ""
+  9000ms -> seq=10 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  9000ms response r1 delta to 14 code points
+  9000ms response r1 text done
+ 15550ms session ending: asr exhausted for 10000ms
+ 15550ms -> seq=11 session=s1 session.state state=SESSION_STATE_KIND_ENDING reason=SESSION_STATE_REASON_ASR_EXHAUSTED_TIMEOUT
+ 15550ms response r1 cancelled
+ 15550ms -> seq=12 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_CANCELLED reason=RESPONSE_END_REASON_HANGUP
+audio 2600ms..2700ms frames=5 sha256=c1bab3bb7cdb277cbee00929aaaa495d5422f74efbfba67ca49c1ddfae8d0c51
+audio 5550ms..5750ms frames=10 sha256=df9977e7df10acf0edab0b11608f76a959c026d4f76bc5aba4f26859b0050d92

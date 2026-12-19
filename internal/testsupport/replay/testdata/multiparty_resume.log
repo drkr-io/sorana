@@ -1,0 +1,38 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   200ms response r1 started by agent for turn ""
+   200ms -> seq=2 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+   200ms response r1 synthesis opened, generation 1
+   200ms response r1 delta to 25 code points
+   200ms response r1 text done
+   350ms -> seq=3 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+   350ms response r1 published 960 samples
+   430ms response r1 published 4800 samples
+   530ms response r1 published 9600 samples
+   630ms response r1 published 14400 samples
+   730ms response r1 published 19200 samples
+   830ms response r1 published 24000 samples
+   930ms response r1 published 28800 samples
+  1000ms participant joined (2 in call)
+  1000ms -> seq=4 session=s1 participant.joined participant=guest
+  1000ms session suspended: multiparty
+  1000ms -> seq=5 session=s1 session.state state=SESSION_STATE_KIND_SUSPENDED reason=SESSION_STATE_REASON_MULTIPARTY
+  1000ms -> seq=6 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_PAUSED reason=RESPONSE_END_REASON_UNSPECIFIED
+  1000ms response r1 paused at 31680 samples
+  3000ms participant left (1 in call)
+  3000ms -> seq=7 session=s1 participant.left participant=guest
+  3000ms session active: one-to-one
+  3000ms -> seq=8 session=s1 session.state state=SESSION_STATE_KIND_ACTIVE reason=SESSION_STATE_REASON_ONE_TO_ONE
+  3000ms -> seq=9 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  3020ms response r1 published 33600 samples
+  3120ms response r1 published 38400 samples
+  3220ms response r1 published 43200 samples
+  3320ms response r1 published 48000 samples
+  3420ms response r1 published 52800 samples
+  3520ms response r1 published 57600 samples
+  3620ms response r1 published 62400 samples
+  3720ms response r1 published 67200 samples
+  3820ms response r1 published 72000 samples
+  3820ms response r1 completed
+  3820ms -> seq=10 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+audio 350ms..1010ms frames=33 sha256=d64ab4708c78f6b60b0ed3d9026af8e07aeadc3c97ac18fc82ffe2b483624124
+audio 3000ms..3840ms frames=42 sha256=894697105069d27b13f69b6be46fecb89131c66b9092289287a09b9dfb59ff29

@@ -1,0 +1,35 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   520ms turn t1 started
+   520ms -> seq=2 session=s1 turn.started turn=t1 participant=caller
+  1800ms turn t1 vad stop, end of turn 0.90: endpointed
+  2050ms turn t1 segment 0 transcribed (3 code points)
+  2050ms turn t1 committed
+  2050ms -> seq=3 session=s1 turn.transcript turn=t1 revision=1 committed=true participant=caller text="one"
+  2450ms response echo-t1 started by agent for turn "t1"
+  2450ms -> seq=4 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  2450ms response echo-t1 synthesis opened, generation 1
+  2450ms response echo-t1 delta to 3 code points
+  2450ms response echo-t1 text done
+  2550ms response echo-t1 synthesis failed
+  2550ms -> seq=5 session=s1 provider.error kind=PROVIDER_KIND_TTS provider=fake class=PROVIDER_ERROR_CLASS_RATE_LIMITED ref=echo-t1 status=429 code=quota_exceeded turn_dropped=false
+  2550ms response echo-t1 cancelled
+  2550ms -> seq=6 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_CANCELLED reason=RESPONSE_END_REASON_FAILED
+  2550ms session listening-only: tts exhausted
+  2550ms -> seq=7 session=s1 session.state state=SESSION_STATE_KIND_LISTENING_ONLY reason=SESSION_STATE_REASON_TTS_EXHAUSTED
+  2550ms notice notice.sorry queued
+  2550ms notice notice.sorry playing, generation 3
+  2730ms notice notice.sorry finished
+  5520ms turn t1 reopened
+  5520ms -> seq=8 session=s1 turn.reopened turn=t1 revision=1
+  6800ms turn t1 vad stop, reopened: hesitation hold
+  7050ms turn t1 segment 1 transcribed (3 code points)
+  8500ms turn t1 hesitation timeout: endpointed
+  8500ms turn t1 committed
+  8500ms -> seq=9 session=s1 turn.transcript turn=t1 revision=2 committed=true participant=caller text="one two"
+  8900ms response echo-t1.2 started by agent for turn "t1"
+  8900ms -> seq=10 session=s1 response.state response=echo-t1.2 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  8900ms response echo-t1.2 cannot be spoken: listening-only
+  8900ms response echo-t1.2 cancelled
+  8900ms -> seq=11 session=s1 response.state response=echo-t1.2 state=RESPONSE_STATE_KIND_CANCELLED reason=RESPONSE_END_REASON_FAILED
+  8900ms response.delta for unknown or done response ignored
+audio 2550ms..2750ms frames=10 sha256=df9977e7df10acf0edab0b11608f76a959c026d4f76bc5aba4f26859b0050d92

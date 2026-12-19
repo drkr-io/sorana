@@ -1,0 +1,24 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   200ms response r1 started by agent for turn ""
+   200ms -> seq=2 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+   200ms response r1 synthesis opened, generation 1
+   200ms response r1 delta to 77 code points
+   200ms response r1 text done
+   350ms -> seq=3 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+   350ms response r1 published 960 samples
+   430ms response r1 published 4800 samples
+   530ms response r1 published 9600 samples
+   630ms response r1 published 14400 samples
+   730ms response r1 published 19200 samples
+   830ms response r1 published 24000 samples
+   930ms response r1 published 28800 samples
+  1000ms response r1 paused by agent
+  1000ms -> seq=4 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_PAUSED reason=RESPONSE_END_REASON_UNSPECIFIED
+  1000ms response r1 paused at 31680 samples
+ 31000ms response r1 paused for the pause cap: cancelled
+ 31000ms response r1 cancelled
+ 31000ms -> seq=5 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_CANCELLED reason=RESPONSE_END_REASON_PAUSE_CAP
+ 31000ms speaker dropped 195 stale frames
+ 31000ms response r1 heard 5 of 77 code points, 460ms, interpolated
+ 31000ms -> seq=6 session=s1 delivery.report response=r1 generated=77 submitted=77 synthesised=77 published=5 heard=5 heard_ms=460 confidence=HEARD_CONFIDENCE_INTERPOLATED heard_prefix="Hello" unheard=" there. The weather today is sunny and warm. Tomorrow brings light rain."
+audio 350ms..1010ms frames=33 sha256=d64ab4708c78f6b60b0ed3d9026af8e07aeadc3c97ac18fc82ffe2b483624124

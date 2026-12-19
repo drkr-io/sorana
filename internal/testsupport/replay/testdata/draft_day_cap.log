@@ -1,0 +1,24 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[] speculation=true
+   520ms turn t1 started
+   520ms -> seq=2 session=s1 turn.started turn=t1 participant=caller
+  1800ms turn t1 vad stop, end of turn 0.40: hesitation hold
+  2050ms turn t1 segment 0 transcribed (12 code points)
+  2050ms turn t1 draft skipped: daily draft cap reached
+  3500ms turn t1 hesitation timeout: endpointed
+  3500ms turn t1 committed
+  3500ms -> seq=3 session=s1 turn.transcript turn=t1 revision=1 committed=true participant=caller text="book a table"
+  3900ms response echo-t1 started by agent for turn "t1"
+  3900ms -> seq=4 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  3900ms response echo-t1 synthesis opened, generation 1
+  3900ms response echo-t1 delta to 12 code points
+  3900ms response echo-t1 text done
+  4050ms -> seq=5 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  4050ms response echo-t1 published 960 samples
+  4130ms response echo-t1 published 4800 samples
+  4230ms response echo-t1 published 9600 samples
+  4270ms response echo-t1 published 11520 samples
+  4270ms response echo-t1 completed
+  4270ms -> seq=6 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+  6000ms usage summary final=true
+  6000ms -> seq=7 session=s1 usage.summary final=true elapsed_ms=6000 [asr/fake requests=1 retries=0 errors=0 audio_ms=1300 duplicate_audio_ms=0 characters=0 duplicate_characters=0 synthesized_ms=0 cancelled=0 discarded_ms=0 estimate=0.000130EUR] [tts/fake requests=1 retries=0 errors=0 audio_ms=0 duplicate_audio_ms=0 characters=12 duplicate_characters=0 synthesized_ms=240 cancelled=0 discarded_ms=0 estimate=0.000180EUR] [budget session asr/fake audio_ms used=1300.000000 limit=600000.000000 enforced=true exceeded=false] [budget session agent/m1 tokens used=0.000000 limit=1000.000000 enforced=false exceeded=false] [budget session speculation drafts used=0.000000 limit=2.000000 enforced=true exceeded=false] estimate=0.000310EUR
+audio 4050ms..4290ms frames=12 sha256=bc8d81a300bc0060cf816030e29d0c8a05f37398d2b4c56672680e7116999026

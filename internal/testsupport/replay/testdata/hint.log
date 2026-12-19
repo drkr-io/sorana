@@ -1,0 +1,26 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   520ms turn t1 started
+   520ms -> seq=2 session=s1 turn.started turn=t1 participant=caller
+  1800ms turn t1 vad stop, no turn detector: hesitation hold
+  1920ms turn t1 resumed, hesitation hold cancelled
+  2050ms turn t1 segment 0 transcribed (12 code points)
+  2050ms turn t1 provider endpoint hint ignored
+  3000ms turn t1 vad stop, no turn detector: hesitation hold
+  3250ms turn t1 segment 1 transcribed (7 code points)
+  3250ms turn t1 provider endpoint hint: endpointed
+  3250ms turn t1 committed
+  3250ms -> seq=3 session=s1 turn.transcript turn=t1 revision=1 committed=true participant=caller text="book a table for two"
+  3650ms response echo-t1 started by agent for turn "t1"
+  3650ms -> seq=4 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  3650ms response echo-t1 synthesis opened, generation 1
+  3650ms response echo-t1 delta to 20 code points
+  3650ms response echo-t1 text done
+  3800ms -> seq=5 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  3800ms response echo-t1 published 960 samples
+  3880ms response echo-t1 published 4800 samples
+  3980ms response echo-t1 published 9600 samples
+  4080ms response echo-t1 published 14400 samples
+  4180ms response echo-t1 published 19200 samples
+  4180ms response echo-t1 completed
+  4180ms -> seq=6 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+audio 3800ms..4200ms frames=20 sha256=66332950b17cd43cc61eeb65a2f103f221f2567989848d6938c32d4854d1437b

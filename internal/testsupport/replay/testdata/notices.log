@@ -1,0 +1,9 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   200ms notice notice.reconnecting queued
+   200ms notice notice.reconnecting playing, generation 1
+   380ms notice notice.reconnecting finished
+   600ms notice notice.goodbye queued
+   600ms notice notice.goodbye playing, generation 2
+   780ms notice notice.goodbye finished
+audio 200ms..400ms frames=10 sha256=df9977e7df10acf0edab0b11608f76a959c026d4f76bc5aba4f26859b0050d92
+audio 600ms..800ms frames=10 sha256=2c2fd3d22081634db7254f21e3ce8c0a631f23e0b81cdafd2188e04fb803f296

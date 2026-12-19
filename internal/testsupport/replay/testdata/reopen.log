@@ -1,0 +1,46 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   520ms turn t1 started
+   520ms -> seq=2 session=s1 turn.started turn=t1 participant=caller
+  1800ms turn t1 vad stop, end of turn 0.90: endpointed
+  2050ms turn t1 segment 0 transcribed (12 code points)
+  2050ms turn t1 committed
+  2050ms -> seq=3 session=s1 turn.transcript turn=t1 revision=1 committed=true participant=caller text="book a table"
+  2150ms response echo-t1 started by agent for turn "t1"
+  2150ms -> seq=4 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  2150ms response echo-t1 synthesis opened, generation 1
+  2150ms response echo-t1 delta to 12 code points
+  2150ms response echo-t1 text done
+  2260ms turn t1 reopened
+  2260ms -> seq=5 session=s1 turn.reopened turn=t1 revision=1
+  2260ms response echo-t1 expired
+  2260ms -> seq=6 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_EXPIRED reason=RESPONSE_END_REASON_SUPERSEDED
+  3340ms turn t1 vad stop, reopened: hesitation hold
+  3590ms turn t1 segment 1 transcribed (7 code points)
+  5040ms turn t1 hesitation timeout: endpointed
+  5040ms turn t1 committed
+  5040ms -> seq=7 session=s1 turn.transcript turn=t1 revision=2 committed=true participant=caller text="book a table for two"
+  5140ms response echo-t1.2 started by agent for turn "t1"
+  5140ms -> seq=8 session=s1 response.state response=echo-t1.2 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  5140ms response echo-t1.2 synthesis opened, generation 3
+  5140ms response echo-t1.2 delta to 20 code points
+  5140ms response echo-t1.2 text done
+  5200ms turn t2 started
+  5200ms -> seq=9 session=s1 turn.started turn=t2 participant=caller
+  5200ms response echo-t1.2 interrupted
+  5200ms -> seq=10 session=s1 response.state response=echo-t1.2 state=RESPONSE_STATE_KIND_INTERRUPTED reason=RESPONSE_END_REASON_INTERRUPTED interrupting_turn=t2
+  6080ms turn t2 vad stop, end of turn 0.90: endpointed
+  6330ms turn t2 segment 2 transcribed (7 code points)
+  6330ms turn t2 committed
+  6330ms -> seq=11 session=s1 turn.transcript turn=t2 revision=1 committed=true participant=caller text="no wait"
+  6430ms response echo-t2 started by agent for turn "t2"
+  6430ms -> seq=12 session=s1 response.state response=echo-t2 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  6430ms response echo-t2 synthesis opened, generation 5
+  6430ms response echo-t2 delta to 7 code points
+  6430ms response echo-t2 text done
+  6730ms -> seq=13 session=s1 response.state response=echo-t2 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  6730ms response echo-t2 published 960 samples
+  6810ms response echo-t2 published 4800 samples
+  6850ms response echo-t2 published 6720 samples
+  6850ms response echo-t2 completed
+  6850ms -> seq=14 session=s1 response.state response=echo-t2 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+audio 6730ms..6870ms frames=7 sha256=95041ebac4b3783acc05e300b3450977da5464908a046ab10d681b7bee668207

@@ -1,0 +1,20 @@
+THIRD-PARTY LICENSES
+
+Sorana is licensed under the terms in LICENSE. The sorana binary includes
+the Go standard library (BSD-3-Clause, https://go.dev/LICENSE) and the
+third-party Go modules listed below, each under its own licence.
+
+ONNX Runtime and models are not bundled, so they are not listed here.
+Sorana downloads them only when they are enabled.
+
+The container image is based on gcr.io/distroless/cc-debian13. The
+licences of its Debian packages are in /usr/share/doc/*/copyright inside
+the image.
+{{ range . }}
+================================================================================
+{{ .Name }} {{ .Version }}
+Licence: {{ .LicenseName }}
+URL: {{ .LicenseURL }}
+--------------------------------------------------------------------------------
+{{ .LicenseText }}
+{{- end }}

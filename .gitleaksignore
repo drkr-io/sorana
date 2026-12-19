@@ -1,0 +1,5 @@
+# Fake credentials in tests.
+internal/daemon/privacy_test.go:generic-api-key:56
+internal/daemon/privacy_test.go:generic-api-key:58
+internal/transport/livekit/integration_test.go:generic-api-key:35
+internal/matrix/adapter_test.go:generic-api-key:536

@@ -1,0 +1,64 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   200ms response r1 started by agent for turn ""
+   200ms -> seq=2 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+   200ms response r1 synthesis opened, generation 1
+   200ms response r1 delta to 77 code points
+   200ms response r1 text done
+   350ms -> seq=3 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+   350ms response r1 published 960 samples
+   430ms response r1 published 4800 samples
+   530ms response r1 published 9600 samples
+   630ms response r1 published 14400 samples
+   730ms response r1 published 19200 samples
+   830ms response r1 published 24000 samples
+   930ms response r1 published 28800 samples
+  1030ms response r1 published 33600 samples
+  1130ms response r1 published 38400 samples
+  1230ms response r1 published 43200 samples
+  1330ms response r1 published 48000 samples
+  1430ms response r1 published 52800 samples
+  1530ms response r1 published 57600 samples
+  1630ms response r1 published 62400 samples
+  1730ms response r1 published 67200 samples
+  1830ms response r1 published 72000 samples
+  1930ms response r1 published 76800 samples
+  2020ms speech during playback: response r1 ducked and paused, generation 1
+  2020ms -> seq=4 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_PAUSED reason=RESPONSE_END_REASON_UNSPECIFIED
+  2020ms response r1 paused at 80640 samples
+  2600ms user backchannel during playback (1 so far)
+  4020ms false interruption: response r1 resumes, generation 1
+  4020ms -> seq=5 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  4020ms response r1 published 81600 samples
+  4120ms response r1 published 86400 samples
+  4220ms response r1 published 91200 samples
+  4320ms response r1 published 96000 samples
+  4420ms response r1 published 100800 samples
+  4520ms response r1 published 105600 samples
+  4620ms response r1 published 110400 samples
+  4720ms response r1 published 115200 samples
+  4820ms response r1 published 120000 samples
+  4920ms response r1 published 124800 samples
+  5020ms response r1 published 129600 samples
+  5120ms response r1 published 134400 samples
+  5220ms response r1 published 139200 samples
+  5320ms response r1 published 144000 samples
+  5420ms response r1 published 148800 samples
+  5520ms response r1 published 153600 samples
+  5620ms response r1 published 158400 samples
+  5720ms response r1 published 163200 samples
+  5820ms response r1 published 168000 samples
+  5920ms response r1 published 172800 samples
+  6020ms response r1 published 177600 samples
+  6120ms response r1 published 182400 samples
+  6220ms response r1 published 187200 samples
+  6320ms response r1 published 192000 samples
+  6420ms response r1 published 196800 samples
+  6520ms response r1 published 201600 samples
+  6620ms response r1 published 206400 samples
+  6720ms response r1 published 211200 samples
+  6820ms response r1 published 216000 samples
+  6880ms response r1 published 218880 samples
+  6880ms response r1 completed
+  6880ms -> seq=6 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+audio 350ms..2030ms frames=84 sha256=bda36559d04e2c7321fbc2e3d7ef5cedaf0925cdd971bead86844641dcc56502
+audio 4020ms..6900ms frames=144 sha256=8f76b294d9c04aee2ff180fe0ff1484de11d2fa564a64222d6e00e7b5c309a52

@@ -1,0 +1,1161 @@
+syntax = "proto3";
+
+// Package sorana.v1 is Sorana's versioned agent and call-control contract.
+//
+// sorana.v1 changes are additive only: fields and oneof cases are added,
+// never renumbered, retyped or reused. A removed field's number and name are
+// reserved. Receivers ignore envelopes whose payload oneof is empty or holds
+// a case they do not know.
+//
+// Text offsets anywhere in this package count Unicode code points.
+package sorana.v1;
+
+// Agent is the service the Agent connects to. It requires the `agent` scope.
+//
+// An Agent holds one bidirectional Connect stream per connection, and every
+// Session bound to its Principal is multiplexed over that stream (ADR 0004).
+// Sessions are bound to the Principal, not to the stream: a new connection
+// from the same Principal replaces the old one, and within the Grace window
+// it resumes the Principal's Sessions.
+service Agent {
+  // Connect opens the multiplexed stream. The Agent's first message is
+  // Hello; the engine answers with HelloAck before any Session traffic.
+  rpc Connect(stream AgentMessage) returns (stream EngineMessage);
+}
+
+// AgentMessage is the envelope for every Agent-to-engine message.
+message AgentMessage {
+  // Session the payload belongs to. Empty for connection-level messages such
+  // as Hello.
+  string session_id = 1;
+
+  // Field 2 is deliberately unused. Agent-to-engine messages carry no
+  // sequence number: idempotency comes from response_id plus the delta
+  // offset. The number stays free so the envelope layout matches
+  // EngineMessage.
+
+  // Payload. Later slices add cases; receivers ignore unknown cases.
+  oneof payload {
+    // Opens the connection; connection-level, so session_id is empty.
+    Hello hello = 3;
+    // response.start: begins a Response.
+    ResponseStart response_start = 4;
+    // response.delta: appends text to a Response.
+    ResponseDelta response_delta = 5;
+    // response.done: the Agent has sent all of a Response's text.
+    ResponseDone response_done = 6;
+    // response.cancel: the Agent withdraws a Response.
+    ResponseCancel response_cancel = 7;
+    // call.accept: the Agent takes an incoming call.
+    CallAccept call_accept = 8;
+    // call.reject: the Agent declines an incoming call.
+    CallReject call_reject = 9;
+    // session.hangup: the Agent ends the call. Unlike CallControl.Detach,
+    // which an Integration uses, this is the Agent's own decision.
+    SessionHangup session_hangup = 10;
+    // turn.hold: no Turn commits until turn.release or the configured cap.
+    TurnHold turn_hold = 11;
+    // turn.release: ends a turn.hold.
+    TurnRelease turn_release = 12;
+    // session.set_language: changes the Session's language.
+    SessionSetLanguage session_set_language = 13;
+    // playback.pause: pauses the speaking Response under the same
+    // Generation.
+    PlaybackPause playback_pause = 14;
+    // playback.resume: resumes a Response the Agent paused.
+    PlaybackResume playback_resume = 15;
+    // playback.stop: stops the speaking or paused Response.
+    PlaybackStop playback_stop = 16;
+    // reaction.request: plays a Reaction at the next user pause or Floor
+    // gap.
+    ReactionRequest reaction_request = 17;
+    // reaction.policy: opts in to autonomous backchannels.
+    ReactionPolicy reaction_policy = 18;
+    // usage.report: the Agent's own token usage, informational only.
+    // Accepted when both sides announce the "usage.report" feature.
+    UsageReport usage_report = 19;
+    // call.dial: the Agent places an outbound call. Connection-level, so
+    // session_id is empty; call.dial_result answers it.
+    CallDial call_dial = 20;
+  }
+}
+
+// EngineMessage is the envelope for every engine-to-Agent message.
+message EngineMessage {
+  // Session the payload belongs to. Empty for connection-level messages
+  // such as HelloAck, and for daemon-wide events.
+  string session_id = 1;
+
+  // Per-Session sequence number, increasing. Coalesced events also consume
+  // a number, so gaps are normal. The Agent resumes from the last seq it
+  // processed. Zero when session_id is empty.
+  uint64 seq = 2;
+
+  // Payload. Later slices add cases; receivers ignore unknown cases.
+  oneof payload {
+    // Answers Hello; connection-level, so session_id is empty.
+    HelloAck hello_ack = 3;
+    // session.started: a Session began and is bound to this Principal.
+    SessionStarted session_started = 4;
+    // turn.transcript: a Transcript revision of a Turn.
+    TurnTranscript turn_transcript = 5;
+    // response.state: a Response changed state.
+    ResponseState response_state = 6;
+    // delivery.report: a Response ended with only part of its audio
+    // delivered.
+    DeliveryReport delivery_report = 7;
+    // session.error: a request was rejected or the Session is gone.
+    SessionError session_error = 8;
+    // turn.started: the user began a Turn.
+    TurnStarted turn_started = 9;
+    // turn.reopened: a committed Turn continues.
+    TurnReopened turn_reopened = 10;
+    // acoustic.observation: prosody features of a committed Turn, if
+    // enabled.
+    AcousticObservation acoustic_observation = 11;
+    // session.state: the Session became active, suspended or ending.
+    SessionState session_state = 12;
+    // participant.joined: a remote participant identity joined the call.
+    ParticipantJoined participant_joined = 13;
+    // participant.left: a remote participant identity left the call.
+    ParticipantLeft participant_left = 14;
+    // reaction.result: what became of a requested Reaction.
+    ReactionResult reaction_result = 15;
+    // provider.error: a provider request failed.
+    ProviderError provider_error = 16;
+    // provider.health: a provider was marked exhausted or recovered;
+    // daemon-wide, so session_id is empty.
+    ProviderHealth provider_health = 17;
+    // call.ring: an incoming call waits for call.accept or call.reject.
+    // session_id names the Session the call becomes if accepted; seq is
+    // 0, because the Session has not started.
+    CallRing call_ring = 18;
+    // usage.summary: usage every 60 s and at Session end; with an empty
+    // session_id, daemon-wide since daemon start. Sent only when both
+    // sides announce the "usage.summary" feature.
+    UsageSummary usage_summary = 19;
+    // media_key.rejected: an Integration dropped a participant device's
+    // media key; sent once per device per Session, with seq 0, because
+    // the Integration reports it outside the Session's order.
+    MediaKeyRejected media_key_rejected = 20;
+    // call.dial_result: answers call.dial. session_id names the dialled
+    // Session when the outcome is ringing, else it is empty; seq is 0,
+    // because the Session has not started.
+    CallDialResult call_dial_result = 21;
+    // turn.draft: an uncommitted Transcript revision offered under opt-in
+    // speculation; sent only when both sides announce "drafts"; never
+    // coalesced.
+    TurnDraft turn_draft = 22;
+    // engine.health: a daemon component's health changed; daemon-wide, so
+    // session_id is empty. The current non-healthy states are also sent
+    // right after HelloAck.
+    EngineHealth engine_health = 23;
+  }
+}
+
+// EngineHealth reports a daemon component's health.
+message EngineHealth {
+  // Which component.
+  HealthComponent component = 1;
+  // Its new state.
+  HealthState state = 2;
+  // Fixed operator-facing text; never secrets or user text.
+  string detail = 3;
+}
+
+// HealthComponent is a daemon component whose health is reported.
+enum HealthComponent {
+  // Not set.
+  HEALTH_COMPONENT_UNSPECIFIED = 0;
+  // ONNX Runtime and local models; degraded means fallbacks run.
+  HEALTH_COMPONENT_LOCAL_INFERENCE = 1;
+  // The Matrix adapter's sync with its homeserver.
+  HEALTH_COMPONENT_MATRIX = 2;
+}
+
+// HealthState is a component's health.
+enum HealthState {
+  // Not set.
+  HEALTH_STATE_UNSPECIFIED = 0;
+  // Working normally.
+  HEALTH_STATE_HEALTHY = 1;
+  // Working with reduced function.
+  HEALTH_STATE_DEGRADED = 2;
+  // Not working.
+  HEALTH_STATE_FAILING = 3;
+}
+
+// MediaKeyRejected reports that a participant device's media key was
+// dropped, so that device's audio stays silent until it is trusted.
+message MediaKeyRejected {
+  // Stable identity of the device's owner, never a display name.
+  string participant = 1;
+  // The device as the Integration names it, such as a Matrix device ID.
+  string device = 2;
+  // Why the key was dropped.
+  MediaKeyRejectedReason reason = 3;
+}
+
+// MediaKeyRejectedReason says why a media key was dropped.
+enum MediaKeyRejectedReason {
+  // Not set.
+  MEDIA_KEY_REJECTED_REASON_UNSPECIFIED = 0;
+  // The key did not arrive end-to-end encrypted.
+  MEDIA_KEY_REJECTED_REASON_NOT_ENCRYPTED = 1;
+  // The sending device is not the device of the sender's call membership.
+  MEDIA_KEY_REJECTED_REASON_DEVICE_MISMATCH = 2;
+  // The sending device is not cross-signed by its owner.
+  MEDIA_KEY_REJECTED_REASON_UNTRUSTED = 3;
+}
+
+// Hello opens a connection and announces the Agent's protocol feature flags.
+//
+// A connection replaces the Principal's previous one, and takes over the
+// Principal's Sessions. A Session named in resume continues: the engine
+// first replays its messages with a seq above last_seq, then sends new ones.
+// A Session that is not named ends at once: a local goodbye plays and the
+// call ends. A Session that cannot be resumed is answered with session.error
+// (resume_rejected or session_unknown, carrying the session_id and seq 0)
+// and ends the same way.
+message Hello {
+  // Protocol feature flags the Agent supports. The engine uses only
+  // features both sides announce. Known flags:
+  //   "resume": the Agent resumes Sessions with resume below.
+  //   "usage.summary": the engine sends usage.summary.
+  //   "usage.report": the engine accepts usage.report.
+  //   "drafts": the engine sends turn.draft and accepts response.start
+  //     draft_revision.
+  //   "call.dial": the engine places outbound calls with call.dial; the
+  //     engine announces it only when an Integration that dials (Matrix)
+  //     is configured.
+  repeated string features = 1;
+  // Name of the Agent's client library or Integration.
+  string client_name = 2;
+  // Version of that client, in SemVer.
+  string client_version = 3;
+  // Sessions to resume after a disconnect or a replaced connection. Needs
+  // the "resume" feature on both sides.
+  repeated SessionResume resume = 4;
+}
+
+// SessionResume continues a Session on a new connection.
+message SessionResume {
+  // Session to resume.
+  string session_id = 1;
+  // The last seq the Agent processed for the Session; 0 when it processed
+  // none. The engine keeps a bounded ring of recent messages per Session
+  // (default 512); once a message after last_seq has left the ring, or
+  // last_seq is beyond the newest message, the resume is rejected.
+  uint64 last_seq = 2;
+}
+
+// HelloAck answers Hello with the engine's protocol feature flags.
+message HelloAck {
+  // Protocol feature flags this engine supports, as in Hello.features.
+  repeated string features = 1;
+  // Version of the Sorana engine, in SemVer.
+  string server_version = 2;
+}
+
+// SessionStarted announces a new Session with its opaque metadata from the
+// Integration, its Participants and its effective capabilities. It is the
+// Session's first message. More fields are added by later slices.
+message SessionStarted {
+  // Effective capabilities of this Session.
+  SessionCapabilities capabilities = 1;
+  // Stable identities of the remote Participants known at start, never
+  // display names. Later arrivals are announced with participant.joined.
+  repeated string participants = 2;
+  // The Session's BCP 47 language at start.
+  string language = 3;
+  // Opaque metadata from the Integration (AttachRequest.metadata, or the
+  // Matrix adapter's call metadata). Sorana does not interpret it.
+  map<string, string> metadata = 4;
+}
+
+// CallRing announces an incoming call. The Agent answers with call.accept
+// or call.reject on the envelope's session_id. If neither arrives before
+// timeout_ms, or the caller gives up first, the ring ends with
+// session.state ending (reason ring_timeout or call_ended, seq 0). On
+// accept, session.started follows on the same session_id.
+message CallRing {
+  // Opaque call metadata, as later in session.started.
+  map<string, string> metadata = 1;
+  // Stable identity of the caller, never a display name.
+  string caller = 2;
+  // Milliseconds on the engine clock until the ring ends unanswered; 0
+  // means the ring lasts until the caller gives up.
+  uint64 timeout_ms = 3;
+}
+
+// SessionCapabilities lists what this Session supports, given the daemon's
+// configuration and providers. More fields are added by later slices.
+message SessionCapabilities {
+  // Emotion inference runs on the Participant's speech; its scores arrive
+  // on acoustic.observation. Deployers may have to disclose it.
+  bool emotion_inference = 1;
+  // acoustic.observation carries prosody features of each committed Turn.
+  bool acoustic_observation = 2;
+  // Reaction kinds with at least one available asset for the Session's
+  // language, for reaction.request and reaction.policy.
+  repeated string reaction_kinds = 3;
+  // How voice activity and turn detection run, including degraded mode.
+  LocalInference local_inference = 4;
+  // Drafts are enabled for this Session: turn.draft is sent and
+  // response.start may carry draft_revision.
+  bool speculation = 5;
+}
+
+// LocalInference describes the local voice-activity and turn-detection
+// models a Session runs on.
+message LocalInference {
+  // Voice activity detector: "silero" (ONNX Runtime), "silero-go" (pure
+  // Go, no ONNX Runtime) or "energy" (no model, degraded).
+  string vad = 1;
+  // The Smart Turn detector is available.
+  bool turn_detection = 2;
+  // ONNX Runtime is absent or a model is not enabled: Turns commit on
+  // silence and the provider's endpointing hint.
+  bool degraded = 3;
+}
+
+// SessionState reports a change of the Session's state.
+message SessionState {
+  // New state.
+  SessionStateKind state = 1;
+  // Why the state changed.
+  SessionStateReason reason = 2;
+}
+
+// SessionStateKind is the Session's state.
+enum SessionStateKind {
+  // Not set.
+  SESSION_STATE_KIND_UNSPECIFIED = 0;
+  // Listening and speaking normally.
+  SESSION_STATE_KIND_ACTIVE = 1;
+  // Neither publishing audio nor transcribing; Responses wait.
+  SESSION_STATE_KIND_SUSPENDED = 2;
+  // The Session is ending; nothing more follows but terminal Response
+  // states.
+  SESSION_STATE_KIND_ENDING = 3;
+  // Transcribing, but the TTS is exhausted: Responses end cancelled with
+  // reason failed.
+  SESSION_STATE_KIND_LISTENING_ONLY = 4;
+}
+
+// SessionStateReason says why the Session's state changed.
+enum SessionStateReason {
+  // Not set.
+  SESSION_STATE_REASON_UNSPECIFIED = 0;
+  // More than one distinct remote participant identity is in the call:
+  // the Session suspends until it is one-to-one again.
+  SESSION_STATE_REASON_MULTIPARTY = 1;
+  // The call is one-to-one again.
+  SESSION_STATE_REASON_ONE_TO_ONE = 2;
+  // The call did not return to one-to-one within the configured time
+  // (default 60 s).
+  SESSION_STATE_REASON_MULTIPARTY_TIMEOUT = 3;
+  // The TTS is exhausted: the Session is listening only.
+  SESSION_STATE_REASON_TTS_EXHAUSTED = 4;
+  // The ASR is exhausted: the sorry notice plays and the Session is
+  // suspended. It ends after 5 minutes unless the Agent hangs up first.
+  SESSION_STATE_REASON_ASR_EXHAUSTED = 5;
+  // The ASR stayed exhausted for 5 minutes; the Session ends.
+  SESSION_STATE_REASON_ASR_EXHAUSTED_TIMEOUT = 6;
+  // The caller hung up, declined or left the call.
+  SESSION_STATE_REASON_CALL_ENDED = 7;
+  // A ring was not accepted or rejected in time.
+  SESSION_STATE_REASON_RING_TIMEOUT = 8;
+  // Sorana's own call membership expired, for example after the
+  // homeserver could not be reached; the Session ends.
+  SESSION_STATE_REASON_MEMBERSHIP_EXPIRED = 9;
+  // The Integration detached the Session through CallControl.Detach.
+  SESSION_STATE_REASON_DETACHED = 10;
+  // The Agent ended the call with session.hangup.
+  SESSION_STATE_REASON_AGENT_HANGUP = 11;
+  // The callee of a call.dial declined the ring; the dialled Session
+  // ends before it started.
+  SESSION_STATE_REASON_CALL_DECLINED = 12;
+  // The daemon is shutting down: open Responses were cancelled with their
+  // Delivery reports and the goodbye notice played.
+  SESSION_STATE_REASON_SHUTDOWN = 13;
+  // The call's media connection was lost on its own and could not be
+  // restored.
+  SESSION_STATE_REASON_MEDIA_LOST = 14;
+}
+
+// ParticipantJoined announces a remote participant identity in the call.
+// Other devices of the same identity are not announced again.
+message ParticipantJoined {
+  // Stable identity, never a display name.
+  string participant_identity = 1;
+}
+
+// ParticipantLeft announces that a remote participant identity left the
+// call on every connection.
+message ParticipantLeft {
+  // Stable identity, never a display name.
+  string participant_identity = 1;
+}
+
+// ReactionRequest asks for a Reaction: a short non-verbal or backchannel
+// sound that never takes the Floor and never counts as heard text. It plays
+// at the next user pause or Floor gap, never over a speaking Response, and
+// shares the cooldown with autonomous backchannels. A reaction.result
+// follows.
+message ReactionRequest {
+  // Agent-chosen ID, echoed in reaction.result.
+  string reaction_id = 1;
+  // Reaction kind, one of the capabilities' reaction_kinds.
+  string kind = 2;
+  // Intensity from 0 to 1. It selects a variant band: low below 0.33,
+  // mid up to 0.66, high above; the nearest band when that one has no
+  // variant. Gain is never changed.
+  float intensity = 3;
+  // Milliseconds on the engine clock, from receipt, after which the
+  // Reaction is dropped unplayed. Zero means no limit.
+  uint64 ttl_ms = 4;
+}
+
+// ReactionPolicy opts in to autonomous backchannels, which are off by
+// default. One plays only in a pause of the user's open Turn that the turn
+// detector judged incomplete, at least 600 ms into the pause and before
+// the hesitation timeout, not within 3 s of the Turn's start, and at most
+// once per cooldown (8 s) shared with requested Reactions. A new policy
+// replaces the previous one; no kinds turns them off.
+message ReactionPolicy {
+  // Kinds that may play, in order of preference; the first available one
+  // plays.
+  repeated string backchannel_kinds = 1;
+  // Intensity of autonomous backchannels, as in ReactionRequest.
+  float intensity = 2;
+}
+
+// ReactionResult reports what became of a ReactionRequest.
+message ReactionResult {
+  // Reaction the result is about.
+  string reaction_id = 1;
+  // Outcome.
+  ReactionOutcome outcome = 2;
+}
+
+// ReactionOutcome is how a requested Reaction ended.
+enum ReactionOutcome {
+  // Not set.
+  REACTION_OUTCOME_UNSPECIFIED = 0;
+  // It started playing.
+  REACTION_OUTCOME_PLAYED = 1;
+  // Its TTL ran out before a pause or Floor gap.
+  REACTION_OUTCOME_TTL = 2;
+  // Another Reaction played within the cooldown.
+  REACTION_OUTCOME_COOLDOWN = 3;
+  // Its kind has no available asset for the Session's language.
+  REACTION_OUTCOME_UNAVAILABLE = 4;
+}
+
+// TurnTranscript carries one Transcript revision of a Turn, partial or
+// committed. More fields are added by later slices.
+message TurnTranscript {
+  // Turn this revision belongs to; unique within the Session.
+  string turn_id = 1;
+  // Transcript revision, increasing per Turn.
+  uint64 revision = 2;
+  // Transcript text of the whole Turn at this revision.
+  string text = 3 [debug_redact = true];
+  // True when this revision commits the Turn.
+  bool committed = 4;
+  // Stable identity of the Participant who spoke, never a display name.
+  string participant_identity = 5;
+  // Some segment of the Turn failed to transcribe: text holds only the
+  // segments that did. A provider.error with this turn_id precedes it.
+  bool gap = 6;
+  // On a committed revision: the turn.draft revision this commit
+  // confirms; 0 means none. The Response started with that
+  // draft_revision becomes playable, and the Agent must not dispatch the
+  // Turn again.
+  uint64 confirmed_draft_revision = 7;
+}
+
+// TurnDraft offers an uncommitted Transcript revision of a Turn under
+// opt-in speculation. The Agent may start a Response with its revision as
+// draft_revision; it plays only once a committed turn.transcript confirms
+// the draft.
+message TurnDraft {
+  // Turn the draft belongs to.
+  string turn_id = 1;
+  // Transcript revision the draft carries.
+  uint64 revision = 2;
+  // Transcript text of the whole Turn at this revision.
+  string text = 3 [debug_redact = true];
+  // Stable identity of the Participant who spoke, never a display name.
+  string participant_identity = 4;
+}
+
+// TurnStarted announces a Turn. While the assistant is silent a Turn starts
+// at voice onset. While the assistant is speaking it starts only once the
+// user's speech makes the interruption final; shorter speech is a user
+// backchannel and starts no Turn.
+message TurnStarted {
+  // Turn that started; unique within the Session.
+  string turn_id = 1;
+  // Stable identity of the Participant who spoke, never a display name.
+  string participant_identity = 2;
+}
+
+// TurnReopened withdraws a committed Turn because the user kept speaking
+// before any Response audio was published after it. A Turn reopens at most
+// once. Responses to the Turn that have not published end as superseded,
+// and the Turn later commits again with a higher revision whose text covers
+// the whole Turn.
+message TurnReopened {
+  // Turn that reopened.
+  string turn_id = 1;
+  // Committed revision that this reopen withdraws.
+  uint64 revision = 2;
+}
+
+// TurnHold keeps the user's Turn from committing, for example after the
+// user says "wait". It covers the open Turn, or the next one if none is
+// open, and persists while the user speaks. It ends on TurnRelease or when
+// it reaches the configured cap, measured from the hold; then a Turn already
+// judged complete commits at once. A hold while one is active is ignored.
+message TurnHold {}
+
+// TurnRelease ends a TurnHold. A release with no active hold is ignored.
+message TurnRelease {}
+
+// SessionSetLanguage changes the Session's language mid-call. Once set it
+// is not replaced by provider language detection.
+message SessionSetLanguage {
+  // BCP 47 language tag, for example "en-US" or "sk". Turn detection
+  // matches its primary subtag against the configured allow-list.
+  string language = 1;
+}
+
+// ResponseStart begins a Response, solicited (tied to a Turn) or
+// unsolicited, with a priority and an expiry. More fields are added by later
+// slices.
+message ResponseStart {
+  // Agent-chosen ID, unique within the Session.
+  string response_id = 1;
+  // Turn the Response answers; empty for an unsolicited Response.
+  string turn_id = 2;
+  // Scheduling priority. Pending Responses play in this order: the normal
+  // reply to the newest committed Turn, then notification, then other
+  // normal Responses, then background; first come first served within a
+  // level. Only the reply to the newest committed Turn starts at once;
+  // the others wait until the Floor is free and the user has been silent
+  // for the Floor gap (default 1.5 s). With a turn_id, any priority but
+  // background expires as superseded if a different Turn commits before it
+  // starts publishing.
+  ResponsePriority priority = 3;
+  // Milliseconds on the engine clock, from receipt, after which the
+  // Response expires with reason ttl, waiting or speaking. Zero means no
+  // limit.
+  uint64 ttl_ms = 4;
+  // The Response is filler, declared by the Agent: it is excluded from
+  // response latency.
+  bool filler = 5;
+  // The turn.draft revision this Response answers; 0 for none. The
+  // Response is held pending and unplayable until a committed
+  // turn.transcript confirms that revision; otherwise it ends cancelled
+  // with reason draft_mismatch. Its TTL starts at confirmation.
+  uint64 draft_revision = 6;
+}
+
+// ResponsePriority is a Response's scheduling priority.
+enum ResponsePriority {
+  // Not set; treated as normal.
+  RESPONSE_PRIORITY_UNSPECIFIED = 0;
+  // A conversational Response.
+  RESPONSE_PRIORITY_NORMAL = 1;
+  // An urgent Response; it queues ahead of other normal ones. The engine
+  // never preempts: to speak at once, cancel the active Response first.
+  RESPONSE_PRIORITY_NOTIFICATION = 2;
+  // A background result; it plays last and is never superseded, only
+  // expired by its TTL.
+  RESPONSE_PRIORITY_BACKGROUND = 3;
+}
+
+// ResponseDelta appends text to a Response at a code-point offset, with
+// optional Expressions. More fields are added by later slices.
+message ResponseDelta {
+  // Response the text belongs to.
+  string response_id = 1;
+  // Code-point offset of text within the Response's full text. Resending a
+  // delta at an offset already received is idempotent.
+  uint64 offset = 2;
+  // Text appended at offset.
+  string text = 3 [debug_redact = true];
+  // Expressions placed in the Response's text, each at a code-point offset
+  // within the Response's full text. They are taken only with the delta
+  // that first delivers new text, so a resent delta adds none. An
+  // Expression the TTS does not support is dropped and counted.
+  repeated Expression expressions = 4;
+}
+
+// Expression is zero-width delivery metadata at a point in a Response's
+// text: a non-verbal sound, an emotion, a style or a pause. It is never
+// spoken as text; the voice renders it in its own syntax or drops it.
+message Expression {
+  // What the Expression asks for.
+  ExpressionKind kind = 1;
+  // For EXPRESSION_KIND_NONVERBAL one of laugh, chuckle, sigh, gasp,
+  // groan, yawn, cough or sniffle; free for emotion and style; empty for
+  // pause.
+  string value = 2;
+  // Code-point offset in the Response's full text the Expression sits
+  // before.
+  uint64 offset = 3;
+}
+
+// ExpressionKind is the closed list of Expression kinds.
+enum ExpressionKind {
+  // Not set; such an Expression is dropped.
+  EXPRESSION_KIND_UNSPECIFIED = 0;
+  // A non-verbal sound.
+  EXPRESSION_KIND_NONVERBAL = 1;
+  // An emotion, free value.
+  EXPRESSION_KIND_EMOTION = 2;
+  // A speaking style, free value.
+  EXPRESSION_KIND_STYLE = 3;
+  // A pause.
+  EXPRESSION_KIND_PAUSE = 4;
+}
+
+// ResponseDone marks a Response's text as complete. More fields are added by
+// later slices.
+message ResponseDone {
+  // Response whose text is complete.
+  string response_id = 1;
+}
+
+// ResponseCancel withdraws a Response at any stage. It ends as cancelled
+// with reason agent_cancel; if any of its audio was published, a Delivery
+// report follows. More fields are added by later slices.
+message ResponseCancel {
+  // Response to cancel.
+  string response_id = 1;
+}
+
+// PlaybackPause pauses the speaking Response. Its audio stays queued under
+// the same Generation, it keeps the Floor, and it reports state paused. A
+// pause with nothing speaking, or naming another Response, is ignored.
+message PlaybackPause {
+  // Response to pause; empty means the active one.
+  string response_id = 1;
+}
+
+// PlaybackResume resumes a Response paused by PlaybackPause from where its
+// audio stopped. A resume with nothing paused is ignored.
+message PlaybackResume {
+  // Response to resume; empty means the active one.
+  string response_id = 1;
+}
+
+// PlaybackStop stops the active Response, speaking or paused: its queued
+// audio is flushed, it ends as cancelled with reason agent_cancel, and a
+// Delivery report follows if any audio was published.
+message PlaybackStop {
+  // Response to stop; empty means the active one.
+  string response_id = 1;
+}
+
+// ResponseState reports a Response's state, including when a Turn
+// interrupts it. More fields are added by later slices.
+message ResponseState {
+  // Response whose state changed.
+  string response_id = 1;
+  // New state.
+  ResponseStateKind state = 2;
+  // Why the Response ended; set only for terminal states other than
+  // completed.
+  ResponseEndReason reason = 3;
+  // Turn that interrupted the Response; set only when reason is
+  // RESPONSE_END_REASON_INTERRUPTED.
+  string interrupting_turn_id = 4;
+}
+
+// ResponseStateKind is a Response's lifecycle state: pending → speaking ⇄
+// paused → completed | cancelled | expired | interrupted.
+enum ResponseStateKind {
+  // Not set.
+  RESPONSE_STATE_KIND_UNSPECIFIED = 0;
+  // Accepted and waiting for the Floor.
+  RESPONSE_STATE_KIND_PENDING = 1;
+  // Publishing audio.
+  RESPONSE_STATE_KIND_SPEAKING = 2;
+  // Holding the Floor with playback paused, under the same Generation.
+  RESPONSE_STATE_KIND_PAUSED = 3;
+  // Terminal: all audio was published.
+  RESPONSE_STATE_KIND_COMPLETED = 4;
+  // Terminal: cancelled by the Agent, a hangup or a failure.
+  RESPONSE_STATE_KIND_CANCELLED = 5;
+  // Terminal: expired before or while it was published.
+  RESPONSE_STATE_KIND_EXPIRED = 6;
+  // Terminal: a user Turn took the Floor.
+  RESPONSE_STATE_KIND_INTERRUPTED = 7;
+}
+
+// ResponseEndReason says why a Response reached a terminal state other than
+// completed.
+enum ResponseEndReason {
+  // Not set; used for non-terminal states and completed.
+  RESPONSE_END_REASON_UNSPECIFIED = 0;
+  // A different Turn committed before the Response started publishing.
+  RESPONSE_END_REASON_SUPERSEDED = 1;
+  // The Response's TTL ran out.
+  RESPONSE_END_REASON_TTL = 2;
+  // The Agent cancelled the Response.
+  RESPONSE_END_REASON_AGENT_CANCEL = 3;
+  // A user Turn interrupted the Response.
+  RESPONSE_END_REASON_INTERRUPTED = 4;
+  // The call ended.
+  RESPONSE_END_REASON_HANGUP = 5;
+  // Synthesis or publication failed.
+  RESPONSE_END_REASON_FAILED = 6;
+  // The committed transcript did not confirm the Response's draft revision.
+  RESPONSE_END_REASON_DRAFT_MISMATCH = 7;
+  // The Agent paused the Response and did not resume it within the pause
+  // cap (default 30 s); it ends as cancelled.
+  RESPONSE_END_REASON_PAUSE_CAP = 8;
+  // The Agent's connection was lost or replaced before it sent
+  // response.done; it ends as cancelled. Responses whose text was done
+  // keep playing.
+  RESPONSE_END_REASON_AGENT_DISCONNECTED = 9;
+}
+
+// DeliveryReport tells the Agent what of a Response was delivered, from the
+// Heard ledger, when the Response ends with only part of its audio
+// delivered: on every terminal state other than completed once any of its
+// audio was published. It follows the Response's terminal response.state.
+// Offsets are Delivery stages in code points into the Response's original
+// text: generated ≥ submitted ≥ synthesised ≥ published ≥ heard. More
+// fields are added by later slices.
+message DeliveryReport {
+  // Response the report is about.
+  string response_id = 1;
+  // Code points of text received from the Agent.
+  uint64 generated_offset = 2;
+  // Code points submitted to the TTS.
+  uint64 submitted_offset = 3;
+  // Code points whose audio was fully synthesised.
+  uint64 synthesised_offset = 4;
+  // Code points whose audio was published, by the same mapping as heard
+  // but without the playout delay.
+  uint64 published_offset = 5;
+  // Code points the user is estimated to have heard. It ends on a word
+  // boundary unless confidence is complete.
+  uint64 heard_offset = 6;
+  // The original text before heard_offset.
+  string heard_prefix = 7 [debug_redact = true];
+  // The received text from heard_offset on; what was generated but not
+  // heard.
+  string unheard_remainder = 8 [debug_redact = true];
+  // Milliseconds of the Response's audio estimated heard: published audio
+  // minus half the SFU round-trip time and the playout allowance.
+  uint64 heard_ms = 9;
+  // How heard_offset was derived.
+  HeardConfidence confidence = 10;
+}
+
+// HeardConfidence classifies a Heard estimate.
+enum HeardConfidence {
+  // Not set.
+  HEARD_CONFIDENCE_UNSPECIFIED = 0;
+  // All the received text was heard.
+  HEARD_CONFIDENCE_COMPLETE = 1;
+  // Mapped through the TTS's word timestamps.
+  HEARD_CONFIDENCE_TIMESTAMPED = 2;
+  // Interpolated over a segment's audio and rounded down to a word
+  // boundary.
+  HEARD_CONFIDENCE_INTERPOLATED = 3;
+}
+
+// AcousticObservation carries prosody features of a committed Turn,
+// emitted once per commit when acoustic analysis is enabled. It holds
+// measured features with their Session-relative z-scores, never emotion
+// labels. More fields are added by later slices.
+message AcousticObservation {
+  // Turn the observation describes.
+  string turn_id = 1;
+  // Committed Transcript revision it describes.
+  uint64 revision = 2;
+  // Features measured over the Turn's speech.
+  repeated ProsodyFeature features = 3;
+  // Turns in the Session baseline before this one; a confidence proxy for
+  // the z-scores.
+  uint32 baseline_turns = 4;
+  // Milliseconds of speech in the Turn.
+  uint32 speech_ms = 5;
+  // Milliseconds of pitched speech in the Turn.
+  uint32 voiced_ms = 6;
+  // Pauses within the Turn.
+  uint32 pause_count = 7;
+  // Emotion scores of the Turn's speech when emotion inference is
+  // enabled: uncalibrated observations, never facts.
+  repeated EmotionScore emotions = 8;
+  // Manifest ID of the emotion model that produced emotions.
+  string emotion_model = 9;
+}
+
+// EmotionScore is one label's score from the emotion model: its
+// uncalibrated softmax output from 0 to 1, not a probability.
+message EmotionScore {
+  // Label: angry, disgusted, fearful, happy, neutral, other, sad,
+  // surprised or unknown.
+  string label = 1;
+  // Score from 0 to 1.
+  double score = 2;
+}
+
+// ProsodyFeature is one measured prosody feature.
+message ProsodyFeature {
+  // Which feature.
+  ProsodyFeatureKind kind = 1;
+  // Raw value in the kind's unit.
+  double value = 2;
+  // z-score against the Session baseline; absent until the baseline is
+  // ready or when the value is undefined.
+  optional double z = 3;
+}
+
+// ProsodyFeatureKind lists the prosody features and their units.
+enum ProsodyFeatureKind {
+  // Not set.
+  PROSODY_FEATURE_KIND_UNSPECIFIED = 0;
+  // Mean pitch, in semitones relative to 100 Hz.
+  PROSODY_FEATURE_KIND_PITCH_MEAN = 1;
+  // Pitch standard deviation, in semitones.
+  PROSODY_FEATURE_KIND_PITCH_SD = 2;
+  // Mean energy, in dBFS.
+  PROSODY_FEATURE_KIND_ENERGY_MEAN = 3;
+  // Energy standard deviation, in dB.
+  PROSODY_FEATURE_KIND_ENERGY_SD = 4;
+  // Speaking rate, in syllable nuclei per second of speech.
+  PROSODY_FEATURE_KIND_RATE = 5;
+  // Pause time over speech plus pause time, from 0 to 1.
+  PROSODY_FEATURE_KIND_PAUSE_RATIO = 6;
+  // Mean pause length, in milliseconds.
+  PROSODY_FEATURE_KIND_PAUSE_MEAN = 7;
+}
+
+// SessionError reports a rejected request (fix-request) or a Session that is
+// gone (session-gone). More fields are added by later slices.
+message SessionError {
+  // What went wrong.
+  SessionErrorCode code = 1;
+  // ID the error refers to, such as the rejected Response's response_id.
+  string ref_id = 2;
+  // Human-readable detail; never carries transcript or Response text.
+  string message = 3;
+}
+
+// SessionErrorCode lists session.error codes. Each is documented as
+// fix-request (the request was rejected; the Session goes on) or
+// session-gone (the Session has ended).
+enum SessionErrorCode {
+  // Not set.
+  SESSION_ERROR_CODE_UNSPECIFIED = 0;
+  // fix-request: response.start was rejected because the Session already
+  // holds the maximum of pending Responses (default 8).
+  SESSION_ERROR_CODE_PENDING_LIMIT = 1;
+  // fix-request: response.delta was rejected because the Response's text
+  // not yet synthesised would exceed the limit (default 4,000 code
+  // points). None of the delta was taken; resend it at the same offset
+  // later. ref_id is the response_id.
+  SESSION_ERROR_CODE_TEXT_LIMIT = 2;
+  // session-gone: the message named a Session that does not exist or has
+  // ended. ref_id is the session_id.
+  SESSION_ERROR_CODE_SESSION_UNKNOWN = 3;
+  // session-gone: Hello.resume could not resume the Session, because
+  // messages after last_seq have left the replay ring or last_seq is
+  // beyond the newest message. The Session ends. ref_id is the
+  // session_id.
+  SESSION_ERROR_CODE_RESUME_REJECTED = 4;
+}
+
+// ProviderError reports a failed provider request.
+message ProviderError {
+  // Which provider kind failed.
+  ProviderKind kind = 1;
+  // The configured provider name.
+  string provider = 2;
+  // Class of failure.
+  ProviderErrorClass class = 3;
+  // turn_id for an ASR failure, response_id for a TTS failure.
+  string ref_id = 4;
+  // HTTP or provider status; 0 when none.
+  uint32 status = 5;
+  // Short provider error code, if any.
+  string code = 6;
+  // Nothing in the Turn was transcribed: it was dropped, and no
+  // turn.transcript follows.
+  bool turn_dropped = 7;
+}
+
+// ProviderKind is a kind of speech provider.
+enum ProviderKind {
+  // Not set.
+  PROVIDER_KIND_UNSPECIFIED = 0;
+  // Speech recognition.
+  PROVIDER_KIND_ASR = 1;
+  // Speech synthesis.
+  PROVIDER_KIND_TTS = 2;
+}
+
+// ProviderErrorClass classifies a provider failure.
+enum ProviderErrorClass {
+  // Not set.
+  PROVIDER_ERROR_CLASS_UNSPECIFIED = 0;
+  // A connection error or 5xx, after the one retry.
+  PROVIDER_ERROR_CLASS_TRANSIENT = 1;
+  // 429 or a quota error: the provider is exhausted for its cooldown.
+  PROVIDER_ERROR_CLASS_RATE_LIMITED = 2;
+  // Another 4xx.
+  PROVIDER_ERROR_CLASS_REJECTED = 3;
+  // The response was unusable.
+  PROVIDER_ERROR_CLASS_PROTOCOL = 4;
+  // The provider did not answer in time.
+  PROVIDER_ERROR_CLASS_TIMEOUT = 5;
+  // The provider is in cooldown or its Session budget is spent: nothing
+  // was sent.
+  PROVIDER_ERROR_CLASS_EXHAUSTED = 6;
+}
+
+// ProviderHealth reports a provider's health change. It is daemon-wide,
+// so its session_id is empty.
+message ProviderHealth {
+  // Which provider kind.
+  ProviderKind kind = 1;
+  // The configured provider name.
+  string provider = 2;
+  // New state.
+  ProviderHealthState state = 3;
+  // How long the provider stays exhausted, in milliseconds.
+  uint64 cooldown_ms = 4;
+}
+
+// ProviderHealthState is a provider's health.
+enum ProviderHealthState {
+  // Not set.
+  PROVIDER_HEALTH_STATE_UNSPECIFIED = 0;
+  // The cooldown ended.
+  PROVIDER_HEALTH_STATE_HEALTHY = 1;
+  // Marked exhausted for cooldown_ms.
+  PROVIDER_HEALTH_STATE_EXHAUSTED = 2;
+}
+
+// CallAccept takes an incoming call announced by call.ring.
+message CallAccept {
+  // The call's BCP 47 language; empty means the configured default.
+  string language = 1;
+}
+
+// CallReject declines an incoming call announced by call.ring.
+message CallReject {}
+
+// CallDial places an outbound call; a dialled call counts as accepted. It
+// is answered with call.dial_result. A Matrix user is reached through the
+// one existing direct room with the assistant; no such room, or several,
+// refuses the dial. A Matrix room must be allow-listed. Rooms are never
+// created. The callee is rung for 60 s: on answer session.started follows
+// on the result's session_id; otherwise session.state ending (seq 0)
+// with reason ring_timeout, call_declined or call_ended.
+message CallDial {
+  // Agent-chosen key. Keys are per Principal and kept for 10 minutes; a
+  // call.dial with a known key is answered with the first dial's result
+  // and session_id, and places no call.
+  string idempotency_key = 1;
+  // Whom to call.
+  oneof destination {
+    // Matrix user ID, called in the existing direct room.
+    string matrix_user = 2;
+    // Allow-listed Matrix room ID.
+    string matrix_room = 3;
+  }
+  // The call's BCP 47 language; empty means the configured default.
+  string language = 4;
+}
+
+// CallDialResult answers call.dial.
+message CallDialResult {
+  // The dial's idempotency_key.
+  string idempotency_key = 1;
+  // What became of the dial.
+  CallDialOutcome outcome = 2;
+  // Human-readable detail for refused and error outcomes.
+  string message = 3;
+}
+
+// CallDialOutcome is how call.dial was answered.
+enum CallDialOutcome {
+  // Not set.
+  CALL_DIAL_OUTCOME_UNSPECIFIED = 0;
+  // The callee is being rung under the envelope's session_id.
+  CALL_DIAL_OUTCOME_RINGING = 1;
+  // The destination is not allowed: not an allow-listed room, no single
+  // direct room with the user, or no dialling Integration configured.
+  CALL_DIAL_OUTCOME_REFUSED = 2;
+  // A call in the destination room is already ringing or running.
+  CALL_DIAL_OUTCOME_ALREADY_IN_CALL = 3;
+  // The call could not be placed, such as when the homeserver failed.
+  CALL_DIAL_OUTCOME_ERROR = 4;
+}
+
+// UsageReport is the Agent's token usage, informational only: it feeds
+// usage.summary and budgets but bills nothing.
+message UsageReport {
+  // Response the usage belongs to; optional.
+  string response_id = 1;
+  // Model that used the tokens.
+  string model = 2;
+  // Input tokens.
+  uint64 input_tokens = 3;
+  // Output tokens.
+  uint64 output_tokens = 4;
+  // Input tokens read from a prompt cache, if the model reports them.
+  optional uint64 cache_read_tokens = 5;
+  // Input tokens written to a prompt cache, if the model reports them.
+  optional uint64 cache_write_tokens = 6;
+}
+
+// UsageSummary reports usage every 60 s and at Session end. With an empty
+// session_id it is daemon-wide, since daemon start.
+message UsageSummary {
+  // The last summary of the Session: the Session ended.
+  bool final = 1;
+  // Milliseconds since Session (or daemon) start, on the engine clock.
+  uint64 elapsed_ms = 2;
+  // Usage per speech provider.
+  repeated ProviderUsage providers = 3;
+  // The Agent's reported usage, one entry per model.
+  repeated AgentUsage agent = 4;
+  // Configured budgets and their use.
+  repeated UsageBudget budgets = 5;
+  // Total estimated cost; unset without a price table.
+  CostEstimate estimated_cost = 6;
+  // Speculation's draft counts; unset when speculation never ran.
+  SpeculationUsage speculation = 7;
+}
+
+// SpeculationUsage counts turn.draft offers and their fate.
+message SpeculationUsage {
+  // Drafts sent.
+  uint64 drafts_offered = 1;
+  // Drafts a committed revision confirmed.
+  uint64 drafts_confirmed = 2;
+  // Drafts the commit did not confirm.
+  uint64 drafts_discarded = 3;
+}
+
+// ProviderUsage is one speech provider's usage.
+message ProviderUsage {
+  // Provider kind.
+  ProviderKind kind = 1;
+  // The configured provider name.
+  string provider = 2;
+  // Requests sent.
+  uint64 requests = 3;
+  // Requests retried.
+  uint64 retries = 4;
+  // Requests that failed.
+  uint64 errors = 5;
+  // ASR audio submitted, duplicates included, in milliseconds.
+  uint64 audio_ms = 6;
+  // ASR audio submitted more than once, from retries and streaming
+  // pre-roll, in milliseconds.
+  uint64 duplicate_audio_ms = 7;
+  // TTS code points submitted, duplicates included.
+  uint64 characters = 8;
+  // TTS code points submitted more than once.
+  uint64 duplicate_characters = 9;
+  // TTS audio received, in milliseconds.
+  uint64 synthesized_ms = 10;
+  // Requests cancelled before they finished.
+  uint64 cancelled_requests = 11;
+  // Paid work thrown away, in milliseconds: TTS audio never published,
+  // ASR audio whose transcript went unused.
+  uint64 discarded_audio_ms = 12;
+  // Estimated cost; unset without a price table.
+  CostEstimate estimated_cost = 13;
+}
+
+// AgentUsage is the Agent's reported usage for one model.
+message AgentUsage {
+  // Model.
+  string model = 1;
+  // usage.report messages received.
+  uint64 reports = 2;
+  // Input tokens.
+  uint64 input_tokens = 3;
+  // Output tokens.
+  uint64 output_tokens = 4;
+  // Input tokens read from a prompt cache.
+  uint64 cache_read_tokens = 5;
+  // Input tokens written to a prompt cache.
+  uint64 cache_write_tokens = 6;
+  // Estimated cost; unset without a price table.
+  CostEstimate estimated_cost = 7;
+}
+
+// CostEstimate is always an estimate from the operator's price table,
+// never a bill or remaining quota.
+message CostEstimate {
+  // ISO 4217 currency code, as configured.
+  string currency = 1;
+  // Amount in that currency.
+  double amount = 2;
+}
+
+// UsageBudget is one configured budget and its use.
+message UsageBudget {
+  // What the budget covers.
+  BudgetScope scope = 1;
+  // Provider kind; unspecified for Agent tokens.
+  ProviderKind kind = 2;
+  // Provider name, or the model for Agent tokens.
+  string provider = 3;
+  // Unit of limit and used.
+  BudgetUnit unit = 4;
+  // Configured limit.
+  double limit = 5;
+  // Amount used.
+  double used = 6;
+  // False when the budget only reports.
+  bool enforced = 7;
+  // used reached limit.
+  bool exceeded = 8;
+}
+
+// BudgetScope is what a budget covers.
+enum BudgetScope {
+  // Not set.
+  BUDGET_SCOPE_UNSPECIFIED = 0;
+  // One Session.
+  BUDGET_SCOPE_SESSION = 1;
+  // One UTC day, daemon-wide.
+  BUDGET_SCOPE_DAY = 2;
+}
+
+// BudgetUnit is a budget's unit.
+enum BudgetUnit {
+  // Not set.
+  BUDGET_UNIT_UNSPECIFIED = 0;
+  // Milliseconds of audio.
+  BUDGET_UNIT_AUDIO_MS = 1;
+  // Code points.
+  BUDGET_UNIT_CHARACTERS = 2;
+  // Estimated cost in the price table's currency.
+  BUDGET_UNIT_COST = 3;
+  // Agent tokens.
+  BUDGET_UNIT_TOKENS = 4;
+  // Drafts offered (max_drafts per Session, or per day).
+  BUDGET_UNIT_DRAFTS = 5;
+  // Drafts discarded (max_discarded_drafts per Session, or per day).
+  BUDGET_UNIT_DISCARDED_DRAFTS = 6;
+}
+
+// SessionHangup ends the Session's call at the Agent's request. Fields are
+// added by later slices.
+message SessionHangup {}

@@ -1,0 +1,46 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[] speculation=true
+   520ms turn t1 started
+   520ms -> seq=2 session=s1 turn.started turn=t1 participant=caller
+  1800ms turn t1 vad stop, end of turn 0.40: hesitation hold
+  2050ms turn t1 segment 0 transcribed (3 code points)
+  2050ms turn t1 draft revision 1 offered (1 this session)
+  2050ms -> seq=3 session=s1 turn.draft turn=t1 revision=1 participant=caller text="one"
+  2450ms response draft-t1.1 started by agent for turn "t1"
+  2450ms -> seq=4 session=s1 response.state response=draft-t1.1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  2450ms response draft-t1.1 held for turn t1 draft revision 1
+  2450ms response draft-t1.1 delta to 3 code points
+  2450ms response draft-t1.1 text done
+  2450ms response draft-t1.1 pre-synthesis of its first segment opened
+  2600ms response draft-t1.1 first segment pre-synthesised
+  3500ms turn t1 hesitation timeout: endpointed
+  3500ms turn t1 committed
+  3500ms turn t1 draft revision 1 confirmed
+  3500ms -> seq=5 session=s1 turn.transcript turn=t1 revision=2 committed=true participant=caller text="one" confirmed_draft_revision=1
+  3500ms response draft-t1.1 plays its pre-synthesised first segment
+  3500ms -> seq=6 session=s1 response.state response=draft-t1.1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  3500ms response draft-t1.1 published 960 samples
+  3540ms response draft-t1.1 published 2880 samples
+  3540ms response draft-t1.1 completed
+  3540ms -> seq=7 session=s1 response.state response=draft-t1.1 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+  5020ms turn t2 started
+  5020ms -> seq=8 session=s1 turn.started turn=t2 participant=caller
+  6300ms turn t2 vad stop, end of turn 0.40: hesitation hold
+  6550ms turn t2 segment 1 transcribed (3 code points)
+  6550ms speculation off for the session: max_drafts reached
+  8000ms turn t2 hesitation timeout: endpointed
+  8000ms turn t2 committed
+  8000ms -> seq=9 session=s1 turn.transcript turn=t2 revision=1 committed=true participant=caller text="two"
+  8400ms response echo-t2 started by agent for turn "t2"
+  8400ms -> seq=10 session=s1 response.state response=echo-t2 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  8400ms response echo-t2 synthesis opened, generation 2
+  8400ms response echo-t2 delta to 3 code points
+  8400ms response echo-t2 text done
+  8550ms -> seq=11 session=s1 response.state response=echo-t2 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  8550ms response echo-t2 published 960 samples
+  8590ms response echo-t2 published 2880 samples
+  8590ms response echo-t2 completed
+  8590ms -> seq=12 session=s1 response.state response=echo-t2 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+ 10000ms usage summary final=true
+ 10000ms -> seq=13 session=s1 usage.summary final=true elapsed_ms=10000 [asr/fake requests=2 retries=0 errors=0 audio_ms=2600 duplicate_audio_ms=0 characters=0 duplicate_characters=0 synthesized_ms=0 cancelled=0 discarded_ms=0 estimate=0.000260EUR] [tts/fake requests=2 retries=0 errors=0 audio_ms=0 duplicate_audio_ms=0 characters=6 duplicate_characters=0 synthesized_ms=120 cancelled=0 discarded_ms=0 estimate=0.000090EUR] [speculation offered=1 confirmed=1 discarded=0] [budget session asr/fake audio_ms used=2600.000000 limit=600000.000000 enforced=true exceeded=false] [budget session agent/m1 tokens used=0.000000 limit=1000.000000 enforced=false exceeded=false] [budget session speculation drafts used=1.000000 limit=1.000000 enforced=true exceeded=true] estimate=0.000350EUR
+audio 3500ms..3560ms frames=3 sha256=fd85b513b5e25be14e5b8fdf3e3ff709d5303b8e604d0e0cfcdb402697f32394
+audio 8550ms..8610ms frames=3 sha256=fd85b513b5e25be14e5b8fdf3e3ff709d5303b8e604d0e0cfcdb402697f32394

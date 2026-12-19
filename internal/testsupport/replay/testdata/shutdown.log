@@ -1,0 +1,36 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   200ms response r1 started by agent for turn ""
+   200ms -> seq=2 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+   200ms response r1 synthesis opened, generation 1
+   200ms response r1 delta to 77 code points
+   200ms response r1 text done
+   350ms -> seq=3 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+   350ms response r1 published 960 samples
+   430ms response r1 published 4800 samples
+   530ms response r1 published 9600 samples
+   630ms response r1 published 14400 samples
+   730ms response r1 published 19200 samples
+   830ms response r1 published 24000 samples
+   930ms response r1 published 28800 samples
+  1030ms response r1 published 33600 samples
+  1130ms response r1 published 38400 samples
+  1230ms response r1 published 43200 samples
+  1330ms response r1 published 48000 samples
+  1430ms response r1 published 52800 samples
+  1530ms response r1 published 57600 samples
+  1630ms response r1 published 62400 samples
+  1730ms response r1 published 67200 samples
+  1830ms response r1 published 72000 samples
+  1930ms response r1 published 76800 samples
+  2000ms session ending: daemon shutting down
+  2000ms response r1 cancelled
+  2000ms -> seq=4 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_CANCELLED reason=RESPONSE_END_REASON_HANGUP
+  2000ms notice notice.goodbye queued
+  2000ms notice notice.goodbye playing, generation 3
+  2000ms speaker dropped 64 stale frames
+  2000ms response r1 heard 12 of 77 code points, 1460ms, interpolated
+  2000ms -> seq=5 session=s1 delivery.report response=r1 generated=77 submitted=77 synthesised=0 published=16 heard=12 heard_ms=1460 confidence=HEARD_CONFIDENCE_INTERPOLATED heard_prefix="Hello there." unheard=" The weather today is sunny and warm. Tomorrow brings light rain."
+  2190ms notice notice.goodbye finished
+  2190ms -> seq=6 session=s1 session.state state=SESSION_STATE_KIND_ENDING reason=SESSION_STATE_REASON_SHUTDOWN
+  2190ms goodbye done: session ended
+audio 350ms..2210ms frames=93 sha256=e1af2c218e4488f88792a140671eb81fadc4a6f838c381d08097ef9f1b7818c5

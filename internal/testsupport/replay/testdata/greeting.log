@@ -1,0 +1,16 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+     0ms notice notice.greeting queued
+     0ms notice notice.greeting playing, generation 1
+   100ms response r1 started by agent for turn ""
+   100ms -> seq=2 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+   100ms response r1 synthesis opened, generation 2
+   100ms response r1 delta to 3 code points
+   100ms response r1 text done
+   180ms notice notice.greeting finished
+   250ms -> seq=3 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+   250ms response r1 published 960 samples
+   290ms response r1 published 2880 samples
+   290ms response r1 completed
+   290ms -> seq=4 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+audio 0ms..200ms frames=10 sha256=df9977e7df10acf0edab0b11608f76a959c026d4f76bc5aba4f26859b0050d92
+audio 250ms..310ms frames=3 sha256=fd85b513b5e25be14e5b8fdf3e3ff709d5303b8e604d0e0cfcdb402697f32394

@@ -1,0 +1,3 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[mhm]
+   200ms reaction a1 unavailable
+   200ms -> seq=2 session=s1 reaction.result reaction=a1 outcome=REACTION_OUTCOME_UNAVAILABLE

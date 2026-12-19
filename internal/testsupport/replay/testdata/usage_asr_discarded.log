@@ -1,0 +1,33 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   520ms turn t1 started
+   520ms -> seq=2 session=s1 turn.started turn=t1 participant=caller
+  1500ms turn t1 vad stop, end of turn 0.30: hesitation hold
+  1750ms turn t1 segment 0 transcribed (5 code points)
+  2000ms participant joined (2 in call)
+  2000ms -> seq=3 session=s1 participant.joined participant=guest
+  2000ms session suspended: multiparty
+  2000ms -> seq=4 session=s1 session.state state=SESSION_STATE_KIND_SUSPENDED reason=SESSION_STATE_REASON_MULTIPARTY
+  2000ms turn t1 dropped
+  2200ms participant left (1 in call)
+  2200ms -> seq=5 session=s1 participant.left participant=guest
+  2200ms session active: one-to-one
+  2200ms -> seq=6 session=s1 session.state state=SESSION_STATE_KIND_ACTIVE reason=SESSION_STATE_REASON_ONE_TO_ONE
+  2520ms turn t2 started
+  2520ms -> seq=7 session=s1 turn.started turn=t2 participant=caller
+  3800ms turn t2 vad stop, end of turn 0.90: endpointed
+  4050ms turn t2 segment 1 transcribed (5 code points)
+  4050ms turn t2 committed
+  4050ms -> seq=8 session=s1 turn.transcript turn=t2 revision=1 committed=true participant=caller text="again"
+  4450ms response echo-t2 started by agent for turn "t2"
+  4450ms -> seq=9 session=s1 response.state response=echo-t2 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  4450ms response echo-t2 synthesis opened, generation 1
+  4450ms response echo-t2 delta to 5 code points
+  4450ms response echo-t2 text done
+  4600ms -> seq=10 session=s1 response.state response=echo-t2 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  4600ms response echo-t2 published 960 samples
+  4680ms response echo-t2 published 4800 samples
+  4680ms response echo-t2 completed
+  4680ms -> seq=11 session=s1 response.state response=echo-t2 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+  6500ms usage summary final=true
+  6500ms -> seq=12 session=s1 usage.summary final=true elapsed_ms=6500 [asr/fake requests=2 retries=0 errors=0 audio_ms=2300 duplicate_audio_ms=0 characters=0 duplicate_characters=0 synthesized_ms=0 cancelled=0 discarded_ms=1000 estimate=0.000230EUR] [tts/fake requests=1 retries=0 errors=0 audio_ms=0 duplicate_audio_ms=0 characters=5 duplicate_characters=0 synthesized_ms=100 cancelled=0 discarded_ms=0 estimate=0.000075EUR] [budget session asr/fake audio_ms used=2300.000000 limit=600000.000000 enforced=true exceeded=false] [budget session agent/m1 tokens used=0.000000 limit=1000.000000 enforced=false exceeded=false] estimate=0.000305EUR
+audio 4600ms..4700ms frames=5 sha256=c1bab3bb7cdb277cbee00929aaaa495d5422f74efbfba67ca49c1ddfae8d0c51

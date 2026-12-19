@@ -1,0 +1,29 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   520ms turn t1 started
+   520ms -> seq=2 session=s1 turn.started turn=t1 participant=caller
+  2000ms turn t1 vad stop, end of turn 0.30: hesitation hold
+  2250ms turn t1 segment 0 transcribed (12 code points)
+  2420ms turn t1 resumed, hesitation hold cancelled
+  3600ms turn t1 vad stop, end of turn 0.80: endpointed
+  3850ms turn t1 segment 1 transcription failed
+  3850ms turn t1 committed with a gap
+  3850ms -> seq=3 session=s1 provider.error kind=PROVIDER_KIND_ASR provider=fake class=PROVIDER_ERROR_CLASS_TRANSIENT ref=t1 status=503 code= turn_dropped=false
+  3850ms -> seq=4 session=s1 turn.transcript turn=t1 revision=1 committed=true participant=caller text="book a table" gap=true
+  4250ms response echo-t1 started by agent for turn "t1"
+  4250ms -> seq=5 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  4250ms response echo-t1 synthesis opened, generation 1
+  4250ms response echo-t1 delta to 12 code points
+  4250ms response echo-t1 text done
+  4400ms -> seq=6 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  4400ms response echo-t1 published 960 samples
+  4480ms response echo-t1 published 4800 samples
+  4580ms response echo-t1 published 9600 samples
+  4680ms response echo-t1 published 14400 samples
+  4780ms response echo-t1 published 19200 samples
+  4880ms response echo-t1 published 24000 samples
+  4980ms response echo-t1 published 28800 samples
+  5080ms response echo-t1 published 33600 samples
+  5100ms response echo-t1 published 34560 samples
+  5100ms response echo-t1 completed
+  5100ms -> seq=7 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+audio 4400ms..5120ms frames=36 sha256=9b0cec10449cc425e08301b36a4c37f54c6463e8251827e4e71f912b817bb851

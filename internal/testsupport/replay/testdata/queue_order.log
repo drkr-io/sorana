@@ -1,0 +1,65 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   520ms turn t1 started
+   520ms -> seq=2 session=s1 turn.started turn=t1 participant=caller
+  1000ms response b1 started by agent for turn "", background
+  1000ms -> seq=3 session=s1 response.state response=b1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  1000ms response b1 delta to 6 code points
+  1000ms response b1 text done
+  1000ms response n1 started by agent for turn ""
+  1000ms -> seq=4 session=s1 response.state response=n1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  1000ms response n1 delta to 5 code points
+  1000ms response n1 text done
+  1000ms response x1 started by agent for turn "", notification
+  1000ms -> seq=5 session=s1 response.state response=x1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  1000ms response x1 delta to 6 code points
+  1000ms response x1 text done
+  1100ms response n2 started by agent for turn ""
+  1100ms -> seq=6 session=s1 response.state response=n2 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  1100ms response n2 delta to 5 code points
+  1100ms response n2 text done
+  1800ms turn t1 vad stop, end of turn 0.90: endpointed
+  2050ms turn t1 segment 0 transcribed (5 code points)
+  2050ms turn t1 committed
+  2050ms -> seq=7 session=s1 turn.transcript turn=t1 revision=1 committed=true participant=caller text="hello"
+  2050ms floor gap: next response waits 950ms
+  2450ms response echo-t1 started by agent for turn "t1"
+  2450ms -> seq=8 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  2450ms response echo-t1 synthesis opened, generation 1
+  2450ms response echo-t1 delta to 5 code points
+  2450ms response echo-t1 text done
+  2600ms -> seq=9 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  2600ms response echo-t1 published 960 samples
+  2680ms response echo-t1 published 4800 samples
+  2680ms response echo-t1 completed
+  2680ms -> seq=10 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+  3000ms response x1 synthesis opened, generation 2
+  3150ms -> seq=11 session=s1 response.state response=x1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  3150ms response x1 published 960 samples
+  3230ms response x1 published 4800 samples
+  3250ms response x1 published 5760 samples
+  3250ms response x1 completed
+  3250ms -> seq=12 session=s1 response.state response=x1 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+  3250ms response n1 synthesis opened, generation 3
+  3400ms -> seq=13 session=s1 response.state response=n1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  3400ms response n1 published 960 samples
+  3480ms response n1 published 4800 samples
+  3480ms response n1 completed
+  3480ms -> seq=14 session=s1 response.state response=n1 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+  3480ms response n2 synthesis opened, generation 4
+  3630ms -> seq=15 session=s1 response.state response=n2 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  3630ms response n2 published 960 samples
+  3710ms response n2 published 4800 samples
+  3710ms response n2 completed
+  3710ms -> seq=16 session=s1 response.state response=n2 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+  3710ms response b1 synthesis opened, generation 5
+  3860ms -> seq=17 session=s1 response.state response=b1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  3860ms response b1 published 960 samples
+  3940ms response b1 published 4800 samples
+  3960ms response b1 published 5760 samples
+  3960ms response b1 completed
+  3960ms -> seq=18 session=s1 response.state response=b1 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+audio 2600ms..2700ms frames=5 sha256=c1bab3bb7cdb277cbee00929aaaa495d5422f74efbfba67ca49c1ddfae8d0c51
+audio 3150ms..3270ms frames=6 sha256=d37f49ee1285b1186a809254ce3f421fb5168a233826dee1db5d83cee932306e
+audio 3400ms..3500ms frames=5 sha256=c1bab3bb7cdb277cbee00929aaaa495d5422f74efbfba67ca49c1ddfae8d0c51
+audio 3630ms..3730ms frames=5 sha256=c1bab3bb7cdb277cbee00929aaaa495d5422f74efbfba67ca49c1ddfae8d0c51
+audio 3860ms..3980ms frames=6 sha256=d37f49ee1285b1186a809254ce3f421fb5168a233826dee1db5d83cee932306e

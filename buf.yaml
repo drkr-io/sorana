@@ -1,0 +1,22 @@
+version: v2
+modules:
+  - path: proto
+lint:
+  use:
+    - STANDARD
+  except:
+    # The service names Agent and CallControl are fixed by ADR 0004 and the
+    # protocol decisions; they deliberately carry no "Service" suffix.
+    - SERVICE_SUFFIX
+  ignore_only:
+    # Agent.Connect streams the AgentMessage and EngineMessage envelopes
+    # rather than ConnectRequest and ConnectResponse.
+    RPC_REQUEST_STANDARD_NAME:
+      - proto/sorana/v1/agent.proto
+    RPC_RESPONSE_STANDARD_NAME:
+      - proto/sorana/v1/agent.proto
+    RPC_REQUEST_RESPONSE_UNIQUE:
+      - proto/sorana/v1/agent.proto
+breaking:
+  use:
+    - FILE

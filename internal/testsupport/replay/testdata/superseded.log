@@ -1,0 +1,54 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   520ms turn t1 started
+   520ms -> seq=2 session=s1 turn.started turn=t1 participant=caller
+  1800ms turn t1 vad stop, end of turn 0.90: endpointed
+  2050ms turn t1 segment 0 transcribed (3 code points)
+  2050ms turn t1 committed
+  2050ms -> seq=3 session=s1 turn.transcript turn=t1 revision=1 committed=true participant=caller text="one"
+  2450ms response echo-t1 started by agent for turn "t1"
+  2450ms -> seq=4 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  2450ms response echo-t1 synthesis opened, generation 1
+  2450ms response echo-t1 delta to 3 code points
+  2450ms response echo-t1 text done
+  2600ms -> seq=5 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  2600ms response echo-t1 published 960 samples
+  2640ms response echo-t1 published 2880 samples
+  2640ms response echo-t1 completed
+  2640ms -> seq=6 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+  3520ms turn t2 started
+  3520ms -> seq=7 session=s1 turn.started turn=t2 participant=caller
+  3800ms response late started by agent for turn "t1"
+  3800ms -> seq=8 session=s1 response.state response=late state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  3800ms response late delta to 10 code points
+  3800ms response late text done
+  3800ms response bg started by agent for turn "t1", background
+  3800ms -> seq=9 session=s1 response.state response=bg state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  3800ms response bg delta to 9 code points
+  3800ms response bg text done
+  4800ms turn t2 vad stop, end of turn 0.90: endpointed
+  5050ms turn t2 segment 1 transcribed (3 code points)
+  5050ms turn t2 committed
+  5050ms -> seq=10 session=s1 turn.transcript turn=t2 revision=1 committed=true participant=caller text="two"
+  5050ms response late expired
+  5050ms -> seq=11 session=s1 response.state response=late state=RESPONSE_STATE_KIND_EXPIRED reason=RESPONSE_END_REASON_SUPERSEDED
+  5050ms floor gap: next response waits 950ms
+  5450ms response echo-t2 started by agent for turn "t2"
+  5450ms -> seq=12 session=s1 response.state response=echo-t2 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  5450ms response echo-t2 synthesis opened, generation 2
+  5450ms response echo-t2 delta to 3 code points
+  5450ms response echo-t2 text done
+  5600ms -> seq=13 session=s1 response.state response=echo-t2 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  5600ms response echo-t2 published 960 samples
+  5640ms response echo-t2 published 2880 samples
+  5640ms response echo-t2 completed
+  5640ms -> seq=14 session=s1 response.state response=echo-t2 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+  6000ms response bg synthesis opened, generation 3
+  6150ms -> seq=15 session=s1 response.state response=bg state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  6150ms response bg published 960 samples
+  6230ms response bg published 4800 samples
+  6310ms response bg published 8640 samples
+  6310ms response bg completed
+  6310ms -> seq=16 session=s1 response.state response=bg state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+audio 2600ms..2660ms frames=3 sha256=fd85b513b5e25be14e5b8fdf3e3ff709d5303b8e604d0e0cfcdb402697f32394
+audio 5600ms..5660ms frames=3 sha256=fd85b513b5e25be14e5b8fdf3e3ff709d5303b8e604d0e0cfcdb402697f32394
+audio 6150ms..6330ms frames=9 sha256=c80566b8ddadacf264ebd89578b68b97b0abcc559c6b9bd129b3cb4f816a7e83

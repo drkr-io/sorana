@@ -1,0 +1,101 @@
+{
+  "models": [
+    {
+      "id": "silero-vad-v6",
+      "description": "Silero VAD v6.3, voice activity detection at 16 kHz",
+      "runtime": "onnxruntime",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://raw.githubusercontent.com/snakers4/silero-vad/63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01/LICENSE",
+        "sha256": "2e63e9a38b6e8fc0c7bc37ce174caca1862870856c6daf5697cfb785e925520b"
+      },
+      "platforms": {
+        "any": {
+          "url": "https://raw.githubusercontent.com/snakers4/silero-vad/63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01/src/silero_vad/data/silero_vad.onnx",
+          "sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+          "size": 2204103
+        }
+      }
+    },
+    {
+      "id": "smart-turn-v3.2",
+      "description": "Smart Turn v3.2 CPU (int8), acoustic end-of-turn detection",
+      "runtime": "onnxruntime",
+      "license": {
+        "spdx": "BSD-2-Clause",
+        "url": "https://raw.githubusercontent.com/pipecat-ai/smart-turn/4e12f2bbef04e47c348836f57100885f6973a5ae/LICENSE",
+        "sha256": "0d66364067f678c08586ebb60a16a2aed4fa081ec11057df35585759ce0e774f"
+      },
+      "platforms": {
+        "any": {
+          "url": "https://huggingface.co/pipecat-ai/smart-turn-v3/resolve/f766f81d3cfdf7737ac64aad813d91bbfd56bf93/smart-turn-v3.2-cpu.onnx",
+          "sha256": "2bb026316b14a660486a75b1733cd3fbab8c2fd0314dc9af7be49f8cca967e4f",
+          "size": 8679182
+        }
+      }
+    },
+    {
+      "id": "emotion2vec-plus-base",
+      "description": "emotion2vec+ base (fp32 community ONNX export), optional per-Turn emotion inference over 9 categories",
+      "runtime": "onnxruntime",
+      "license": {
+        "spdx": "LicenseRef-FunASR-Model-License-1.1",
+        "url": "https://raw.githubusercontent.com/modelscope/FunASR/58830eca4012644aac0c3218c3ccc7d98f003fda/MODEL_LICENSE",
+        "sha256": "7dba975a2069691db4992b0592d70828b330d2f8a30a71450f4e152a554e84f8",
+        "acceptance": true
+      },
+      "platforms": {
+        "any": {
+          "url": "https://huggingface.co/PenxPen/emotion2vec-plus-base-onnx/resolve/6e03d5fdfc7ff62274da9cd51f32e5d88d48a42c/emotion2vec_plus_base.onnx",
+          "sha256": "218bb55eae31380df218724a27d78c94f8a91bc2bce0d530d3a6afc173f1f9ee",
+          "size": 373129993
+        }
+      }
+    }
+  ],
+  "runtimes": [
+    {
+      "id": "onnxruntime",
+      "description": "ONNX Runtime 1.32.0, CPU",
+      "version": "1.32.0",
+      "api_version": 23,
+      "license": {
+        "spdx": "MIT",
+        "url": "https://raw.githubusercontent.com/microsoft/onnxruntime/fab30a46491a40f5e4c968b80e8a59acbbb91b53/LICENSE",
+        "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+      },
+      "platforms": {
+        "linux/amd64": {
+          "url": "https://github.com/microsoft/onnxruntime/releases/download/v1.32.0/onnxruntime-linux-x64-1.32.0.tgz",
+          "sha256": "bb169b7e374731730d2ae406fb39de7be4b315f413a9132efe896261c31bb503",
+          "size": 13425244,
+          "archive": "tar.gz",
+          "members": [
+            {"path": "onnxruntime-linux-x64-1.32.0/lib/libonnxruntime.so.1.32.0", "sha256": "4213d6d8c42ac4754865849cb139d31fc39127db6a326babf90bbc81a6eb52fc"},
+            {"path": "onnxruntime-linux-x64-1.32.0/ThirdPartyNotices.txt", "sha256": "d8696258afcf9df7827a5e01d6b6d55ee9b461b4e82020f5f48242deb9cc2270"}
+          ]
+        },
+        "linux/arm64": {
+          "url": "https://github.com/microsoft/onnxruntime/releases/download/v1.32.0/onnxruntime-linux-aarch64-1.32.0.tgz",
+          "sha256": "81a46251dd90da4122f4b9ceb4433f836fbc79ee1eddffca7c09033af81a1939",
+          "size": 11167120,
+          "archive": "tar.gz",
+          "members": [
+            {"path": "onnxruntime-linux-aarch64-1.32.0/lib/libonnxruntime.so.1.32.0", "sha256": "fd1db07c49cb1ad11370ef4393a405eef959fa9622fb5b2880f85d025757e719"},
+            {"path": "onnxruntime-linux-aarch64-1.32.0/ThirdPartyNotices.txt", "sha256": "d8696258afcf9df7827a5e01d6b6d55ee9b461b4e82020f5f48242deb9cc2270"}
+          ]
+        },
+        "darwin/arm64": {
+          "url": "https://github.com/microsoft/onnxruntime/releases/download/v1.32.0/onnxruntime-osx-arm64-1.32.0.tgz",
+          "sha256": "8ddca23f532b9d4fbb279ba9b08dab6c0ac94fdc9aec2eb44a1db7049216c043",
+          "size": 38721388,
+          "archive": "tar.gz",
+          "members": [
+            {"path": "onnxruntime-osx-arm64-1.32.0/lib/libonnxruntime.1.32.0.dylib", "sha256": "51c5a25a3dfafd74f62f403e6e0dc7881d97c0e627c703a4d9548c5677abc8fd"},
+            {"path": "onnxruntime-osx-arm64-1.32.0/ThirdPartyNotices.txt", "sha256": "d8696258afcf9df7827a5e01d6b6d55ee9b461b4e82020f5f48242deb9cc2270"}
+          ]
+        }
+      }
+    }
+  ]
+}

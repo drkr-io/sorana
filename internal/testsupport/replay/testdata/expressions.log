@@ -1,0 +1,21 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   200ms response r1 started by agent for turn ""
+   200ms -> seq=2 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+   200ms response r1 synthesis opened, generation 1
+   200ms response r1 expressions dropped: 1 (1 this session)
+   200ms response r1 delta to 42 code points
+   200ms response r1 expressions dropped: 1 (2 this session)
+   200ms response r1 text done
+   350ms -> seq=3 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+   350ms response r1 published 960 samples
+   430ms response r1 published 4800 samples
+   530ms response r1 published 9600 samples
+   630ms response r1 published 14400 samples
+   730ms response r1 published 19200 samples
+   830ms response r1 published 24000 samples
+   930ms response r1 published 28800 samples
+  1030ms response r1 published 33600 samples
+  1070ms response r1 published 35520 samples
+  1070ms response r1 completed
+  1070ms -> seq=4 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+audio 350ms..1090ms frames=37 sha256=48689691065887223589c8125eb2e55a0bab3084d29817f4aa7beef59229706a

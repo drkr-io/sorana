@@ -1,0 +1,46 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   520ms turn t1 started
+   520ms -> seq=2 session=s1 turn.started turn=t1 participant=caller
+  1800ms turn t1 vad stop, end of turn 0.90: endpointed
+  2050ms turn t1 segment 0 transcribed (23 code points)
+  2050ms turn t1 committed
+  2050ms -> seq=3 session=s1 turn.transcript turn=t1 revision=1 committed=true participant=caller text="hello there how are you"
+  2450ms response echo-t1 started by agent for turn "t1"
+  2450ms -> seq=4 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  2450ms response echo-t1 synthesis opened, generation 1
+  2450ms response echo-t1 delta to 23 code points
+  2450ms response echo-t1 text done
+  2600ms -> seq=5 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  2600ms response echo-t1 published 960 samples
+  2680ms response echo-t1 published 4800 samples
+  2780ms response echo-t1 published 9600 samples
+  2880ms response echo-t1 published 14400 samples
+  2980ms response echo-t1 published 19200 samples
+  3020ms speech during playback: response echo-t1 ducked and paused, generation 1
+  3020ms -> seq=6 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_PAUSED reason=RESPONSE_END_REASON_UNSPECIFIED
+  3020ms response echo-t1 paused at 21120 samples
+  3520ms turn t2 started
+  3520ms -> seq=7 session=s1 turn.started turn=t2 participant=caller
+  3520ms response echo-t1 interrupted
+  3520ms -> seq=8 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_INTERRUPTED reason=RESPONSE_END_REASON_INTERRUPTED interrupting_turn=t2
+  3520ms speaker dropped 47 stale frames
+  3520ms response echo-t1 heard 0 of 23 code points, 240ms, interpolated
+  3520ms -> seq=9 session=s1 delivery.report response=echo-t1 generated=23 submitted=23 synthesised=23 published=5 heard=0 heard_ms=240 confidence=HEARD_CONFIDENCE_INTERPOLATED heard_prefix="" unheard="hello there how are you"
+  4500ms turn t2 vad stop, end of turn 0.90: endpointed
+  4750ms turn t2 segment 1 transcribed (4 code points)
+  4750ms turn t2 committed
+  4750ms -> seq=10 session=s1 turn.transcript turn=t2 revision=1 committed=true participant=caller text="stop"
+  5150ms response echo-t2 started by agent for turn "t2"
+  5150ms -> seq=11 session=s1 response.state response=echo-t2 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  5150ms response echo-t2 synthesis opened, generation 3
+  5150ms response echo-t2 delta to 4 code points
+  5150ms response echo-t2 text done
+  5300ms -> seq=12 session=s1 response.state response=echo-t2 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  5300ms response echo-t2 published 960 samples
+  5380ms response echo-t2 published 4800 samples
+  5480ms response echo-t2 published 9600 samples
+  5520ms response echo-t2 published 11520 samples
+  5520ms response echo-t2 completed
+  5520ms -> seq=13 session=s1 response.state response=echo-t2 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+audio 2600ms..3040ms frames=22 sha256=1ee52a74b2bd1ae58aa3f1f17d04e13a93c60c2e2017784b4281a9db3d3c8a48
+audio 5300ms..5540ms frames=12 sha256=bc8d81a300bc0060cf816030e29d0c8a05f37398d2b4c56672680e7116999026

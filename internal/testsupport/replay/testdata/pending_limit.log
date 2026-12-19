@@ -1,0 +1,53 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   200ms response r1 started by agent for turn ""
+   200ms -> seq=2 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+   200ms response r1 synthesis opened, generation 1
+   200ms response r1 delta to 77 code points
+   200ms response r1 text done
+   300ms response p1 started by agent for turn ""
+   300ms -> seq=3 session=s1 response.state response=p1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+   300ms response p2 started by agent for turn ""
+   300ms -> seq=4 session=s1 response.state response=p2 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+   300ms response p3 started by agent for turn ""
+   300ms -> seq=5 session=s1 response.state response=p3 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+   300ms response p4 started by agent for turn ""
+   300ms -> seq=6 session=s1 response.state response=p4 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+   300ms response p5 started by agent for turn ""
+   300ms -> seq=7 session=s1 response.state response=p5 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+   300ms response p6 started by agent for turn ""
+   300ms -> seq=8 session=s1 response.state response=p6 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+   300ms response p7 started by agent for turn ""
+   300ms -> seq=9 session=s1 response.state response=p7 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+   300ms response p8 started by agent for turn ""
+   300ms -> seq=10 session=s1 response.state response=p8 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+   300ms response p9 rejected: 8 responses pending
+   300ms -> seq=11 session=s1 session.error code=SESSION_ERROR_CODE_PENDING_LIMIT ref=p9
+   350ms -> seq=12 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+   350ms response r1 published 960 samples
+   430ms response r1 published 4800 samples
+   530ms response r1 published 9600 samples
+   630ms response r1 published 14400 samples
+   730ms response r1 published 19200 samples
+   830ms response r1 published 24000 samples
+   930ms response r1 published 28800 samples
+  1000ms response r1 cancelled
+  1000ms -> seq=13 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_CANCELLED reason=RESPONSE_END_REASON_HANGUP
+  1000ms response p1 cancelled
+  1000ms -> seq=14 session=s1 response.state response=p1 state=RESPONSE_STATE_KIND_CANCELLED reason=RESPONSE_END_REASON_HANGUP
+  1000ms response p2 cancelled
+  1000ms -> seq=15 session=s1 response.state response=p2 state=RESPONSE_STATE_KIND_CANCELLED reason=RESPONSE_END_REASON_HANGUP
+  1000ms response p3 cancelled
+  1000ms -> seq=16 session=s1 response.state response=p3 state=RESPONSE_STATE_KIND_CANCELLED reason=RESPONSE_END_REASON_HANGUP
+  1000ms response p4 cancelled
+  1000ms -> seq=17 session=s1 response.state response=p4 state=RESPONSE_STATE_KIND_CANCELLED reason=RESPONSE_END_REASON_HANGUP
+  1000ms response p5 cancelled
+  1000ms -> seq=18 session=s1 response.state response=p5 state=RESPONSE_STATE_KIND_CANCELLED reason=RESPONSE_END_REASON_HANGUP
+  1000ms response p6 cancelled
+  1000ms -> seq=19 session=s1 response.state response=p6 state=RESPONSE_STATE_KIND_CANCELLED reason=RESPONSE_END_REASON_HANGUP
+  1000ms response p7 cancelled
+  1000ms -> seq=20 session=s1 response.state response=p7 state=RESPONSE_STATE_KIND_CANCELLED reason=RESPONSE_END_REASON_HANGUP
+  1000ms response p8 cancelled
+  1000ms -> seq=21 session=s1 response.state response=p8 state=RESPONSE_STATE_KIND_CANCELLED reason=RESPONSE_END_REASON_HANGUP
+  1000ms response r1 heard 0 of 77 code points, 400ms, interpolated
+  1000ms -> seq=22 session=s1 delivery.report response=r1 generated=77 submitted=77 synthesised=0 published=5 heard=0 heard_ms=400 confidence=HEARD_CONFIDENCE_INTERPOLATED heard_prefix="" unheard="Hello there. The weather today is sunny and warm. Tomorrow brings light rain."
+audio 350ms..1010ms frames=33 sha256=d64ab4708c78f6b60b0ed3d9026af8e07aeadc3c97ac18fc82ffe2b483624124

@@ -1,0 +1,47 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   200ms response r1 started by agent for turn ""
+   200ms -> seq=2 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+   200ms response r1 synthesis opened, generation 1
+   200ms response r1 delta to 77 code points
+   200ms response r1 text done
+   350ms -> seq=3 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+   350ms response r1 published 960 samples
+   430ms response r1 published 4800 samples
+   530ms response r1 published 9600 samples
+   630ms response r1 published 14400 samples
+   730ms response r1 published 19200 samples
+   830ms response r1 published 24000 samples
+   930ms response r1 published 28800 samples
+  1030ms response r1 published 33600 samples
+  1130ms response r1 published 38400 samples
+  1230ms response r1 published 43200 samples
+  1330ms response r1 published 48000 samples
+  1430ms response r1 published 52800 samples
+  1500ms response r1 cancelled by agent
+  1500ms response r1 cancelled
+  1500ms -> seq=4 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_CANCELLED reason=RESPONSE_END_REASON_AGENT_CANCEL
+  1500ms speaker dropped 42 stale frames
+  1500ms response r1 heard 5 of 77 code points, 960ms, interpolated
+  1500ms -> seq=5 session=s1 delivery.report response=r1 generated=77 submitted=77 synthesised=0 published=5 heard=5 heard_ms=960 confidence=HEARD_CONFIDENCE_INTERPOLATED heard_prefix="Hello" unheard=" there. The weather today is sunny and warm. Tomorrow brings light rain."
+  1500ms response r2 started by agent for turn ""
+  1500ms -> seq=6 session=s1 response.state response=r2 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  1500ms response r2 synthesis opened, generation 3
+  1500ms response r2 delta to 13 code points
+  1500ms response r2 text done
+  1650ms speaker dropped 25 stale frames
+  1650ms -> seq=7 session=s1 response.state response=r2 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  1650ms response r2 published 960 samples
+  1730ms response r2 published 4800 samples
+  1830ms response r2 published 9600 samples
+  1930ms speaker dropped 22 stale frames
+  1930ms response r2 published 14400 samples
+  2030ms response r2 published 19200 samples
+  2130ms response r2 published 24000 samples
+  2230ms speaker dropped 25 stale frames
+  2230ms response r2 published 28800 samples
+  2330ms response r2 published 33600 samples
+  2410ms response r2 published 37440 samples
+  2410ms response r2 completed
+  2410ms -> seq=8 session=s1 response.state response=r2 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+audio 350ms..1510ms frames=58 sha256=be8b0b39d71e3cc5a0402774cc15b98968230bf49c9a1bc8f2b4acac18e7c719
+audio 1650ms..2430ms frames=39 sha256=93ee32d54e5da0121ff6753d55060c406dbaef598059b42fb84f34ca79a496f7

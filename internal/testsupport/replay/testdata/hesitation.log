@@ -1,0 +1,19 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   520ms turn t1 started
+   520ms -> seq=2 session=s1 turn.started turn=t1 participant=caller
+  1800ms turn t1 vad stop, end of turn 0.20: hesitation hold
+  2050ms turn t1 segment 0 transcribed (5 code points)
+  3500ms turn t1 hesitation timeout: endpointed
+  3500ms turn t1 committed
+  3500ms -> seq=3 session=s1 turn.transcript turn=t1 revision=1 committed=true participant=caller text="hello"
+  3900ms response echo-t1 started by agent for turn "t1"
+  3900ms -> seq=4 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  3900ms response echo-t1 synthesis opened, generation 1
+  3900ms response echo-t1 delta to 5 code points
+  3900ms response echo-t1 text done
+  4050ms -> seq=5 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  4050ms response echo-t1 published 960 samples
+  4130ms response echo-t1 published 4800 samples
+  4130ms response echo-t1 completed
+  4130ms -> seq=6 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+audio 4050ms..4150ms frames=5 sha256=c1bab3bb7cdb277cbee00929aaaa495d5422f74efbfba67ca49c1ddfae8d0c51

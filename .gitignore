@@ -1,0 +1,10 @@
+# Binary from `go build ./cmd/sorana`.
+/sorana
+# `nix build` output link.
+/result
+# Release artefacts and staging from scripts/dist.sh.
+/dist/
+/build/
+# Go module and build caches used by CI.
+/.go/
+/.cache/

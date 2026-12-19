@@ -1,0 +1,21 @@
+# testdata/opus-sweep.packets (sweep 50-7000 Hz, 1.5 s, -6 dBFS, 32000 bit/s) decoded at 48000 Hz.
+# Regenerate: go test ./internal/dsp -run 'TestOpus.*Golden' -update
+samples 72000
+sha256 s16le bb3b12157fceb1424749f4de3cbd749ac640ae2689f31d195b926c0872064053
+band_hz       energy_db (Hann-windowed, of total)
+0-1500        -17.6
+1500-3000     -5.3
+3000-4500     -2.8
+4500-6000     -7.9
+6000-7500     -25.6
+7500-9000     -91.6
+9000-10500    -99.9
+10500-12000   -100.7
+12000-13500   -101.1
+13500-15000   -100.5
+15000-16500   -101.6
+16500-18000   -101.1
+18000-19500   -100.6
+19500-21000   -103.5
+21000-22500   -104.3
+22500-24000   -104.3

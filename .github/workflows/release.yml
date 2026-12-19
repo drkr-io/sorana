@@ -1,0 +1,169 @@
+# Release: a v* tag builds the artefacts with scripts/dist.sh, signs
+# SHA256SUMS keyless with this workflow's GitHub OIDC identity, pushes the
+# multi-arch image to ghcr.io/drkr-io/sorana:<tag> and creates the GitHub
+# release. Started by hand (workflow_dispatch) it is a snapshot dry run: the
+# artefacts and both image platforms are built, nothing is signed, pushed or
+# published.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions: {}
+
+env:
+  COSIGN: go run github.com/sigstore/cosign/v3/cmd/cosign@v3.1.7
+  IMAGE: ghcr.io/drkr-io/sorana
+  # Only a tag push publishes; a manual run is a snapshot even on a tag ref.
+  PUBLISH: ${{ github.event_name == 'push' && github.ref_type == 'tag' }}
+
+jobs:
+  dist:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      source-date-epoch: ${{ steps.version.outputs.source-date-epoch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.27.4
+          # A release builds from a cold cache, so no cache can leak into it.
+          cache: false
+      - id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [ "$PUBLISH" = true ]; then
+            version=$TAG
+          else
+            version=snapshot-$(git rev-parse --short HEAD)
+          fi
+          echo "version=$version" >>"$GITHUB_OUTPUT"
+          echo "source-date-epoch=$(git log -1 --format=%ct)" >>"$GITHUB_OUTPUT"
+      - env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: scripts/dist.sh
+      # A tar keeps the binaries' executable bit, which artifacts drop. The
+      # staged Linux binaries are the image's contents.
+      - run: tar -cf release.tar dist build/linux_*/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: release.tar
+          if-no-files-found: error
+
+  # Signs SHA256SUMS into the Sigstore bundle SHA256SUMS.sigstore.json with
+  # the keyless certificate Fulcio issues for this workflow at this tag, then
+  # verifies it against exactly that identity.
+  sign:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: dist
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.27.4
+          cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+      - run: tar -xf release.tar dist/SHA256SUMS
+      - working-directory: dist
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          $COSIGN sign-blob --yes --bundle SHA256SUMS.sigstore.json SHA256SUMS
+          $COSIGN verify-blob --bundle SHA256SUMS.sigstore.json \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            --certificate-identity "https://github.com/drkr-io/sorana/.github/workflows/release.yml@refs/tags/$TAG" \
+            SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: signature
+          path: dist/SHA256SUMS.sigstore.json
+          if-no-files-found: error
+
+  # Distroless image for linux/amd64 and linux/arm64 from the staged Linux
+  # binaries. The Dockerfile has no RUN steps, so neither platform needs
+  # emulation. A snapshot builds both platforms and pushes nothing.
+  image:
+    needs: dist
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+      - run: tar -xf release.tar build
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - if: env.PUBLISH == 'true'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        env:
+          # Layer timestamps follow the commit, so the image is reproducible.
+          SOURCE_DATE_EPOCH: ${{ needs.dist.outputs.source-date-epoch }}
+        with:
+          # The checkout with the staged build/, not the Git context.
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: ${{ env.PUBLISH == 'true' }}
+          provenance: false
+          tags: ${{ env.IMAGE }}:${{ needs.dist.outputs.version }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ needs.dist.outputs.version }}
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: [dist, sign, image]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+      - run: tar -xf release.tar dist
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: signature
+          path: dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          DIGEST: ${{ needs.image.outputs.digest }}
+        run: |
+          verify="cosign verify-blob --bundle SHA256SUMS.sigstore.json --certificate-oidc-issuer https://token.actions.githubusercontent.com --certificate-identity https://github.com/drkr-io/sorana/.github/workflows/release.yml@refs/tags/$TAG SHA256SUMS"
+          notes=$(printf '%s\n' \
+            "Container image: \`$IMAGE:$TAG\` (\`$DIGEST\`; linux/amd64, linux/arm64)." \
+            "" \
+            "Verify the downloads:" \
+            "" \
+            '```sh' \
+            "$verify" \
+            "sha256sum --ignore-missing -c SHA256SUMS" \
+            '```')
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --title "Sorana $TAG" --notes "$notes"

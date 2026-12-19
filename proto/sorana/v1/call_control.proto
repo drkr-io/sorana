@@ -1,0 +1,109 @@
+syntax = "proto3";
+
+package sorana.v1;
+
+// CallControl lets an Integration bring calls into Sorana and manage their
+// media keys. It requires the `call-control` scope and is separate from the
+// Agent stream, so media keys never travel on the Agent stream.
+service CallControl {
+  // Attach brings a call into Sorana as a new Session.
+  rpc Attach(AttachRequest) returns (AttachResponse);
+  // Detach removes Sorana from a Session's call and ends the Session.
+  rpc Detach(DetachRequest) returns (DetachResponse);
+  // UpdateKeys replaces the media encryption keys of an attached Session.
+  rpc UpdateKeys(UpdateKeysRequest) returns (UpdateKeysResponse);
+}
+
+// AttachRequest supplies the Join descriptor for a call.
+message AttachRequest {
+  // How Sorana takes part in the call's media.
+  JoinDescriptor join_descriptor = 1;
+  // Opaque metadata from the Integration. Sorana passes it to the Agent in
+  // session.started and does not interpret it.
+  map<string, string> metadata = 2;
+}
+
+// AttachResponse identifies the Session created by Attach.
+message AttachResponse {
+  // The new Session.
+  string session_id = 1;
+}
+
+// DetachRequest names the Session to detach.
+message DetachRequest {
+  // The Session to end.
+  string session_id = 1;
+}
+
+// DetachResponse is empty; success means the Session is ending.
+message DetachResponse {}
+
+// UpdateKeysRequest replaces a Session's media encryption keys.
+message UpdateKeysRequest {
+  // The Session whose keys change.
+  string session_id = 1;
+  // The new key set. It replaces the previous set.
+  repeated MediaKey keys = 2;
+}
+
+// UpdateKeysResponse is empty; success means the keys are installed.
+message UpdateKeysResponse {}
+
+// JoinDescriptor is the transport-neutral information Sorana needs to take
+// part in a call's media.
+message JoinDescriptor {
+  // Media endpoints. Endpoints that point at the same SFU share one
+  // connection.
+  repeated Endpoint endpoints = 1;
+  // Media encryption mode. Unspecified is rejected; encryption is never
+  // downgraded silently.
+  EncryptionMode encryption_mode = 2;
+  // Media encryption keys. Required unless encryption_mode is NONE.
+  repeated MediaKey keys = 3;
+}
+
+// Endpoint is one media endpoint of a call.
+message Endpoint {
+  // Address of the media server, for example a LiveKit SFU URL.
+  string url = 1;
+  // Credentials presented to the media server, for example a LiveKit access
+  // token. Secret: redacted in logs, config dumps, timelines and spans.
+  string credentials = 2 [debug_redact = true];
+  // What Sorana uses this endpoint for.
+  EndpointPurpose purpose = 3;
+}
+
+// EndpointPurpose says whether Sorana publishes or subscribes through an
+// Endpoint.
+enum EndpointPurpose {
+  // Not set; rejected.
+  ENDPOINT_PURPOSE_UNSPECIFIED = 0;
+  // Sorana publishes its audio through this endpoint.
+  ENDPOINT_PURPOSE_PUBLISH = 1;
+  // Sorana receives Participants' audio through this endpoint.
+  ENDPOINT_PURPOSE_SUBSCRIBE = 2;
+}
+
+// EncryptionMode is the call's media encryption.
+enum EncryptionMode {
+  // Not set; rejected, never treated as NONE.
+  ENCRYPTION_MODE_UNSPECIFIED = 0;
+  // The call's media is not end-to-end encrypted.
+  ENCRYPTION_MODE_NONE = 1;
+  // End-to-end media encryption with AES-GCM frame keys, as used by
+  // MatrixRTC on LiveKit.
+  ENCRYPTION_MODE_GCM = 2;
+}
+
+// MediaKey is one media encryption key.
+message MediaKey {
+  // Identity whose media the key encrypts: a Participant's identity for the
+  // audio Sorana receives, or Sorana's own identity in the call for the
+  // audio it publishes.
+  string participant_identity = 1;
+  // Key index within that Participant's key ring.
+  uint32 index = 2;
+  // Raw key material. Secret: redacted in logs, config dumps, timelines and
+  // spans.
+  bytes key = 3 [debug_redact = true];
+}

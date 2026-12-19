@@ -1,0 +1,34 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   520ms turn t1 started
+   520ms -> seq=2 session=s1 turn.started turn=t1 participant=caller
+  2000ms turn t1 vad stop, end of turn 0.30: hesitation hold
+  2250ms turn t1 segment 0 transcribed (11 code points)
+  2420ms turn t1 resumed, hesitation hold cancelled
+  3600ms turn t1 vad stop, end of turn 0.80: endpointed
+  3850ms turn t1 segment 1 transcribed (11 code points)
+  3850ms turn t1 committed
+  3850ms -> seq=3 session=s1 turn.transcript turn=t1 revision=1 committed=true participant=caller text="hello there how are you"
+  4250ms response echo-t1 started by agent for turn "t1"
+  4250ms -> seq=4 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  4250ms response echo-t1 synthesis opened, generation 1
+  4250ms response echo-t1 delta to 23 code points
+  4250ms response echo-t1 text done
+  4400ms -> seq=5 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  4400ms response echo-t1 published 960 samples
+  4480ms response echo-t1 published 4800 samples
+  4580ms response echo-t1 published 9600 samples
+  4680ms response echo-t1 published 14400 samples
+  4780ms response echo-t1 published 19200 samples
+  4880ms response echo-t1 published 24000 samples
+  4980ms response echo-t1 published 28800 samples
+  5080ms response echo-t1 published 33600 samples
+  5180ms response echo-t1 published 38400 samples
+  5280ms response echo-t1 published 43200 samples
+  5380ms response echo-t1 published 48000 samples
+  5480ms response echo-t1 published 52800 samples
+  5580ms response echo-t1 published 57600 samples
+  5680ms response echo-t1 published 62400 samples
+  5760ms response echo-t1 published 66240 samples
+  5760ms response echo-t1 completed
+  5760ms -> seq=6 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+audio 4400ms..5780ms frames=69 sha256=162421ffe97ae25068330122ad95ed4d6c234e00d4f7bdbb52542eec8a678106

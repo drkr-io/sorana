@@ -1,0 +1,14 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   200ms response r1 started by agent for turn ""
+   200ms -> seq=2 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+   200ms response r1 synthesis opened, generation 1
+   200ms response r1 delta to 6 code points
+   200ms response r1 text done
+   300ms response r1 synthesis failed
+   300ms -> seq=3 session=s1 provider.error kind=PROVIDER_KIND_TTS provider=fake class=PROVIDER_ERROR_CLASS_TRANSIENT ref=r1 status=0 code= turn_dropped=false
+   300ms response r1 cancelled
+   300ms -> seq=4 session=s1 response.state response=r1 state=RESPONSE_STATE_KIND_CANCELLED reason=RESPONSE_END_REASON_FAILED
+   300ms notice notice.sorry queued
+   300ms notice notice.sorry playing, generation 3
+   480ms notice notice.sorry finished
+audio 300ms..500ms frames=10 sha256=df9977e7df10acf0edab0b11608f76a959c026d4f76bc5aba4f26859b0050d92

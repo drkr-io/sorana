@@ -1,0 +1,21 @@
+# Linear sine sweep 20-23520 Hz, 1.5 s, -6 dBFS, resampled 48000 -> 16000 Hz in 20 ms frames.
+# Regenerate: go test ./internal/dsp -run TestResampleGolden -update
+samples 24000
+sha256 s16le 421c15bd5e9ed6081da86fd46bc680962644852081f34ecf69e7f2c833019cec
+band_hz       energy_db (Hann-windowed, of total)
+0-500         -55.3
+500-1000      -40.6
+1000-1500     -32.4
+1500-2000     -26.8
+2000-2500     -22.7
+2500-3000     -19.3
+3000-3500     -16.6
+3500-4000     -14.3
+4000-4500     -12.4
+4500-5000     -10.7
+5000-5500     -9.3
+5500-6000     -8.0
+6000-6500     -6.9
+6500-7000     -6.5
+7000-7500     -11.6
+7500-8000     -31.1

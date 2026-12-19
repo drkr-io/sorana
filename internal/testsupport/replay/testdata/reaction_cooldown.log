@@ -1,0 +1,9 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[mhm laugh]
+   200ms reaction a1 requested: laugh
+   200ms reaction a1 playing laugh, generation 1
+   200ms -> seq=2 session=s1 reaction.result reaction=a1 outcome=REACTION_OUTCOME_PLAYED
+   380ms reaction laugh finished
+  1000ms reaction a2 requested: mhm
+  1000ms reaction a2 dropped: cooldown
+  1000ms -> seq=3 session=s1 reaction.result reaction=a2 outcome=REACTION_OUTCOME_COOLDOWN
+audio 200ms..400ms frames=10 sha256=2c2fd3d22081634db7254f21e3ce8c0a631f23e0b81cdafd2188e04fb803f296

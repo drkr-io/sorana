@@ -1,0 +1,7 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   520ms turn t1 started
+   520ms -> seq=2 session=s1 turn.started turn=t1 participant=caller
+  1800ms turn t1 vad stop, end of turn 0.90: endpointed
+  2050ms turn t1 segment 0 transcription failed
+  2050ms turn t1 dropped: nothing transcribed
+  2050ms -> seq=3 session=s1 provider.error kind=PROVIDER_KIND_ASR provider=fake class=PROVIDER_ERROR_CLASS_REJECTED ref=t1 status=400 code=invalid_audio turn_dropped=true

@@ -1,0 +1,14 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   520ms turn t1 started
+   520ms -> seq=2 session=s1 turn.started turn=t1 participant=caller
+  1000ms response b1 started by agent for turn "", background
+  1000ms -> seq=3 session=s1 response.state response=b1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  1000ms response b1 delta to 6 code points
+  1000ms response b1 text done
+  1800ms turn t1 vad stop, end of turn 0.90: endpointed
+  2000ms response b1 ttl expired
+  2000ms response b1 expired
+  2000ms -> seq=4 session=s1 response.state response=b1 state=RESPONSE_STATE_KIND_EXPIRED reason=RESPONSE_END_REASON_TTL
+  2050ms turn t1 segment 0 transcribed (0 code points)
+  2050ms turn t1 committed
+  2050ms -> seq=5 session=s1 turn.transcript turn=t1 revision=1 committed=true participant=caller text=""

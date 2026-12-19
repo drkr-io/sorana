@@ -1,0 +1,40 @@
+     0ms -> seq=1 session=s1 session.started participants=[caller] language=en acoustic_observation=false emotion_inference=false reaction_kinds=[]
+   520ms turn t1 started
+   520ms -> seq=2 session=s1 turn.started turn=t1 participant=caller
+  1800ms turn t1 vad stop, end of turn 0.90: endpointed
+  2050ms turn t1 segment 0 transcribed (23 code points)
+  2050ms turn t1 committed
+  2050ms -> seq=3 session=s1 turn.transcript turn=t1 revision=1 committed=true participant=caller text="hello there how are you"
+  2450ms response echo-t1 started by agent for turn "t1"
+  2450ms -> seq=4 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_PENDING reason=RESPONSE_END_REASON_UNSPECIFIED
+  2450ms response echo-t1 synthesis opened, generation 1
+  2450ms response echo-t1 delta to 23 code points
+  2450ms response echo-t1 text done
+  2600ms -> seq=5 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  2600ms response echo-t1 published 960 samples
+  2680ms response echo-t1 published 4800 samples
+  2720ms speech during playback: response echo-t1 ducked and paused, generation 1
+  2720ms -> seq=6 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_PAUSED reason=RESPONSE_END_REASON_UNSPECIFIED
+  2720ms response echo-t1 paused at 6720 samples
+  3300ms user backchannel during playback (1 so far)
+  3420ms speech during playback again: response echo-t1 stays paused
+  4100ms user backchannel during playback (2 so far)
+  5420ms false interruption: response echo-t1 resumes, generation 1
+  5420ms -> seq=7 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_SPEAKING reason=RESPONSE_END_REASON_UNSPECIFIED
+  5460ms response echo-t1 published 9600 samples
+  5560ms response echo-t1 published 14400 samples
+  5660ms response echo-t1 published 19200 samples
+  5760ms response echo-t1 published 24000 samples
+  5860ms response echo-t1 published 28800 samples
+  5960ms response echo-t1 published 33600 samples
+  6060ms response echo-t1 published 38400 samples
+  6160ms response echo-t1 published 43200 samples
+  6260ms response echo-t1 published 48000 samples
+  6360ms response echo-t1 published 52800 samples
+  6460ms response echo-t1 published 57600 samples
+  6560ms response echo-t1 published 62400 samples
+  6640ms response echo-t1 published 66240 samples
+  6640ms response echo-t1 completed
+  6640ms -> seq=8 session=s1 response.state response=echo-t1 state=RESPONSE_STATE_KIND_COMPLETED reason=RESPONSE_END_REASON_UNSPECIFIED
+audio 2600ms..2740ms frames=7 sha256=95041ebac4b3783acc05e300b3450977da5464908a046ab10d681b7bee668207
+audio 5420ms..6660ms frames=62 sha256=12b52765df81815d67701efbd49fba826213b513dac31873172156e5663e36ce
